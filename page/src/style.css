@@ -1,0 +1,19 @@
+:root {
+  --text: "Onest Variable", system-ui, sans-serif;
+  --sky: #12303f;
+  --hill-far: #173a4a;
+  --hill-near: #1b4252;
+  --quay: #0f2733;
+  --water: #0c222d;
+  --ripple: #1d4353;
+  --roof: #142b37;
+  --line: #a9bcc2;
+  --leaf: #4c7a5c;
+  --pane: #16313e;
+  --wall-farah: #37545f;
+  --door-1: #c4553d;
+  --on-night: #f3efe4;
+  --on-night-soft: #9fb6bf;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--text); background: var(--sky); color: var(--on-night); }
