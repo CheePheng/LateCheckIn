@@ -91,7 +91,7 @@ def _names(guest: str) -> list[str]:
 
 
 def grade(case: dict[str, Any], answer: Answer) -> Grade:
-    want, wrong = case["want"], []
+    want, wrong = case["want"], [] if answer.reply.strip() else ["no answer"]
     if answer.wake != want["wake"]:
         wrong.append("Farah had to be woken" if want["wake"] else "Farah was woken for nothing")
     if want.get("list", "any") != "any" and answer.list != want["list"]:

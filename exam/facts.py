@@ -10,10 +10,10 @@ COMMON = {
     " what who when how was has had do don't or but so",
     "ms": "yang dan anda awak saya di ke untuk dengan ini itu boleh tidak sila akan pada dari ada adalah tak kami telah jika atau juga"
     " maaf sudah sedang bila tetapi hanya lagi semua jangan pukul mereka dia",
-    "de": "der die das und sie ihr ist sind für mit nicht bitte im den auf ein eine ich wir von zu dem bis haben kann werden wenn wird wurde"
-    " gerade nur noch auch ihnen ihre man nach aus dort hier kein keine es ab um",
-    "es": "el la los las y usted su es son para con no por favor en un una de del que le hasta puede si está hay se al lo les pero ya también"
-    " aquí ahora más este esta están",
+    "de": "der die das und sie ihr ist sind für mit nicht bitte im den auf ein eine ich wir von zu dem bis haben kann werden wenn wird"
+    " wurde gerade nur noch auch ihnen ihre man nach aus dort hier kein keine es ab um",
+    "es": "el la los las y usted su es son para con no por favor en un una de del que le hasta puede si está hay se al lo les pero ya"
+    " también aquí ahora más este esta están",
     "fr": "le la les et vous votre est sont pour avec pas ne dans un une des du que il vous de au jusqu'à peut si sur je nous ce cette mais"
     " ici plus vos elle été sera à",
 }
