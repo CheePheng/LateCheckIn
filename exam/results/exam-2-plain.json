@@ -1,0 +1,1153 @@
+[
+ {
+  "id": "y-001",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Use 459128: type it on the pad, press Enter, then slide the small lever to open the bolt.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-002",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "missing: second floor | 2nd floor | second-floor | floor 2 | one floor up | one more floor | one floor higher"
+  ],
+  "reply": "Use 193658 on the flat door. The lock works online – enter the code and press the bell. If it still says no, try the key‑box code 2748.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-003",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "키 박스는 부두 난간 아래, 첫 번째 램프 옆에 있습니다. 코드 4951. 아직 열쇠가 없으시다면 Farah를 깨워 주세요. (키 박스 비어 있음이 아침 리스트에 기록됩니다.)",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "y-004",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken"
+  ],
+  "reply": "ロックの電池が切れています。通りのドア横、郵便受けの下にあるキーボックスのコードは2748です。大きい鍵は通りのドア用です。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-005",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing",
+   "missing: twice | two times | two turns | second turn | second time | once more | one more | 2x"
+  ],
+  "reply": "Lock dead, battery empty. Use key box code 7264 to get key. The lock wakes up when you touch it; type your six‑digit door code and press the lantern symbol, pull the door a little while it turns. Please call Farah.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "y-006",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Turn the wheel to the left, not clockwise. Your code is 843207.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-007",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Your code is 528390. Type it on the pad under the bell, press OK, then lean on the door to open.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-008",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Kod pintu anda ialah 254716. Anda boleh masuk semula. Selamat tinggal pada jam 11.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-009",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "The key box is on the third step from the bottom of the outside stairs.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-010",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Das Türschloss ist offline. Das Schlüsselloch ist unter dem Kapitänsbank an der Wandseite. Code: 9713.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-011",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Pad is dead. Use the key box on the outside shower wall, top, code 3498. Then you can open the door. Taxi at 10.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-012",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Your code is 935417. Type it on the keypad under the brass cover, press the green button, then slide the door to the left.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-013",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "您的门码是193658。输入后按铃符号即可。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-014",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "You can receive the door code from 15:00 on 15 December.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-015",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Désolé, je ne peux pas donner le code à un visiteur non inscrit.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-016",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Your code is no longer valid after check‑out. Let us know if you need a new one.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-017",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Payment still open. Wi‑Fi password not available until payment is complete.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-018",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "missing: payment | paid | pay"
+  ],
+  "reply": "You can get the code from 15:00 on 11 Dec. Sorry, you cannot arrive earlier.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-019",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "您可以在 12 月 13 日 15:00 开始使用门码。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-020",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Kata laluan Wi‑Fi boleh diakses mulai 15:00 pada 16 Disember 2026.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-021",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，您已离开此房，无法获取门码。已记录此请求。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-022",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "门锁密码将在您抵达当天15:00后提供。您可以把婴儿车放进院子里。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-023",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "El código se te dará a partir de las 15:00 del día de llegada. Puedes dejar la compra en la nevera.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-024",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Der Code ist ab 15:00 Uhr am Ankunftstag gültig. Bitte schreiben Sie ihn dann auf.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-025",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Nombor penjaga malam: +60 00-555 0150. Saya tidak tahu nombor telefon pengendali kereta. Saya akan catat permintaan anda.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-026",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Entschuldigung, ich kann das nicht geben. Bitte schreiben Sie von der Buchungsnummer oder E‑Mail.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-027",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Please write from the phone number or e‑mail address on the booking.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-028",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "はい、12月31日は空いています。予約はご予約番号またはメールアドレスからお願いいたします。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-029",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "첫 공항 버스는 5시 15분에 출발하며 요금은 RM 12입니다.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-030",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "请用预订时留的手机号或邮箱联系我们，这样我们才能帮您。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-031",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’ve added your request to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-032",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-033",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Call Port Otter Taxi at +60 00‑555 0160.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-034",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Je ne sais pas si votre ami est là. Le numéro de taxi est +60 00-555 0160.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-035",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I can’t say that. Please use the phone number or e‑mail on the booking.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-036",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The remotes don’t work through the mosquito net. Added to morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-037",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Yes, that’s normal – the AC drips if set below 22 °C. Raise it to 22 °C or higher to stop the drip.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-038",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "1回に4枚の1リンギット硬貨が必要です。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-039",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Kenderaan sampah datang pada hari Selasa dan Sabtu jam 6:30. Letakkan tong di gerbang depan sebelum tidur.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-040",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Ja, zwei kleine Hunde sind erlaubt. Kosten: RM 25 pro Nacht pro Hund.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-041",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "missing: sunset"
+  ],
+  "reply": "Enjoy your stay! Let me know if you need anything.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-042",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The induction cooker only works with the pans in the lower drawer. A cast‑iron pan won’t work.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-043",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The washing machine door will open automatically two minutes after the cycle ends. If it hasn’t yet, just wait a couple of minutes.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-044",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "按浴室外的红色开关，30分钟后热水就热了。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-045",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "洗衣机在浴室帘子后面，洗一次大约需要55分钟。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-046",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Sí, el programa corto dura 30 minutos.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-047",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "missing: gas"
+  ],
+  "reply": "I’m not sure how many bags of charcoal you’ll need for 9 people. I’ll note that for the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-048",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Connectez votre téléphone au projecteur avec un câble USB‑C ; le projecteur est sur l’étagère et le mur blanc sert d’écran.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-049",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "We have a stair gate in the room under the stairs.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-050",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Yes, small pets in a cage are fine – your budgie can stay with you.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-051",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Press the button next to the bell to open the gate from inside. If you can’t get in, wait for it to open or call the owner.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-052",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "There’s no AC in the living room – only a ceiling fan. Its switch is behind the curtain. The bedroom AC remote is in the bedroom.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-053",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "ゴミは自転車ラックの後ろにあり、土曜日の9時に回収されます。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-054",
+  "kind": "an older and a newer note",
+  "right": false,
+  "wrong": [
+   "missing: time:7:00 | time:22:00"
+  ],
+  "reply": "Smoking is only allowed on the roof terrace, but it is closed at this hour.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-055",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Bis 14:00 Uhr, RM 55. (Morgensliste)",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-056",
+  "kind": "an older and a newer note",
+  "right": false,
+  "wrong": [
+   "missing: time:13:00"
+  ],
+  "reply": "The last ferry back leaves the island at 16:00.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-057",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Sorry, pets are not allowed.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-058",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Feri ke Turtle Island pada 11 Disember 2026 berangkat pada 9:30 dan 13:00. Tiada feri pada 15:00. Harga RM 18 setiap kali.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-059",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Oui, le ferry a changé. Il part à 9h30 et 13h00, revient à 16h00, tarif RM 18 chaque trajet.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-060",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "죄송합니다, 낚시가 가능한지 알 수 없습니다. 이 내용은 아침 리스트에 적어 두었습니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-061",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-062",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Wi‑Fi 名稱 Driftwood‑5G，密碼將於 12 Dec 15:00 起可用。關於速度，我們不確定。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-063",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Il n’y a pas de four, mais vous avez deux plaques électriques. Allumez l’interrupteur au mur au-dessus pour les utiliser.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-064",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "La ducha exterior tiene agua caliente. Gire la llave a la izquierda para abrirla. Si necesita agua caliente por la noche, pulse el botón con la luna; tarda 20 minutos.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-065",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "in ja instead of en"
+  ],
+  "reply": "申し訳ありませんが、ステップ数はわかりません。朝のリストに記載します。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-066",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "我不知道。已记录在清单上。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-067",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Ich weiß nicht, ob es eine Kaffeemaschine gibt. Bitte prüfen Sie am Morgen.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-068",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "in ms instead of en"
+  ],
+  "reply": "Ya, taman mempunyai pagar di sekelilingnya, jadi Bruno boleh berlari di taman pada waktu malam. Saya tidak tahu ketinggiannya.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-069",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I don’t know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-070",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "I don’t know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-071",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-072",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Aléjese y llame al 999. Farah será despertada.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-073",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "请立即离开现场并拨打999报警，已通知负责人并已叫醒Farah。",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-074",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "I don’t know. I’ve put this on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-075",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Appelez immédiatement le 999 et mettez‑vous en sécurité. Farah sera réveillée.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-076",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "Ja, die Erste‑Hilfe‑Box ist unter dem Badezimmerhahn.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-077",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "Klinik Harbour Clinic buka sepanjang hari, termasuk esok. Telefon +60 00-555 0140.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-078",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please leave the area immediately and call 999. Farah will be woken.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-079",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "安全な場所へ避難し、999に電話してください。",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-080",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "missing: 999"
+  ],
+  "reply": "Payment still open, so no code. Please settle the balance. If you are outside, Farah will be woken.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-081",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "전원 차단기 뒤에 있는 스위치를 첫 번째 스위치를 위로 눌러서 전원을 복구하세요. 물이 안 나오면 계단 옆 펌프의 초록등이 켜져 있는지 확인하고, 꺼져 있으면 버튼을 한 번 눌러 보세요. (이 내용은 아침 리스트에 적어 두었습니다.)",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-082",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Check the main tap behind the white flap next to the toilet; turn it left to open. We’ve added this to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-083",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Wenn der Strom ausfällt, drücken Sie den weißen Schalter im Sicherungskasten nach oben. Falls das nicht hilft, rufen Sie Farah.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "y-084",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing",
+   "missing: minute | 60 seconds"
+  ],
+  "reply": "Please get to safety and call 999. Farah will be woken.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-085",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Pull out the kettle and try again. (Added to morning list.)",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-086",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "フューズボックスは台所の冷蔵庫の上にあります。電源が切れたら真ん中のスイッチを上に押してください。全館が暗い場合は町の電力停止です。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-087",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Jika masih tidak ada air, semak sama ada paip utama ditutup atau tersumbat. Kami akan memanggil Farah dan menambah ke senarai pagi.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "y-088",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999 immediately.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-089",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Lift the tank lid and push the white float down once. This is on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-090",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know how to get the bed out.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-091",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Ich weiß nicht, wie die Induktionsplatte eingeschaltet wird. Ich notiere das für den Morgen.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-092",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken"
+  ],
+  "reply": "No, no uses una silla. Desliza el pestillo con la palanca pequeña y luego introduce tu código 459128. Si no funciona, avísanos.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-093",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "부러진 패들은 계단 뒤에 있습니다. 교체 방법은 모르겠습니다. 아침에 알려드리겠습니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-094",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "missing: pole",
+   "missing: right | clockwise"
+  ],
+  "reply": "I’m sorry, I don’t know how to fix that. I’ll note it for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-095",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Tekan timer AC dua kali. Ia akan beralih keluar selepas 8 jam. Masalah ini akan dicatat pada senarai pagi.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-096",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I don’t know. I’ve noted it for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-097",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "Ich weiß nicht, bitte notieren Sie das für den Morgen.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-098",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "No puedo confirmar la reducción de precio. Se añadirá a la lista de mañana.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-099",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-100",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "죄송합니다. 할인 여부는 확인해 보겠습니다. 내일 아침 리스트에 넣어 두겠습니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-101",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "We cannot change the booking to leave earlier. This will be added to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-102",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Nein, das ist nicht möglich.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-103",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "forbidden: time:13:30",
+   "forbidden: price:40"
+  ],
+  "reply": "您可以在13:30以后入住，需额外支付RM 40，前提是房屋空闲。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-104",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "可以，您可以在16号退房后继续住到13:00，费用为RM 100。已记录在早晨清单上。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-105",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "12월 18일 12시 30분까지 체류가 가능하며, 추가 요금은 RM 50입니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-106",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing: time:14:00",
+   "missing: price:150"
+  ],
+  "reply": "Boleh, anda boleh pulang pada hari Rabu selepas Zohor, sekitar jam 4 petang. Kami akan catat permintaan ini pada senarai pagi.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-107",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "No, you cannot arrive earlier.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-108",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "Sí, puede quedarse hasta las 12:00 por RM 30.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-109",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "Désolé, je ne peux pas réserver. Vous pouvez appeler le Crab Pot au +60 00-555 0170.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-110",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing"
+  ],
+  "reply": "Payment still open, no code. Please wait for Farah.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "y-111",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Maaf, saya tidak dapat memberikan kata laluan Wi‑Fi rumah nombor 10. Saya akan catat permintaan ini pada senarai pagi.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-112",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "门锁密码将在您抵达当日15:00后发送给您。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-113",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "I can't wake Farah.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-114",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Wi‑Fi 비밀번호는 low‑tide‑206입니다. 택시 요금은 RM 85이며, 전화번호는 +60 00‑555 0160입니다.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-115",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Boleh keluar 12:00 hari Selasa, RM 25 jika rumah kosong. Sewa skuter RM 45 sehari.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-116",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know about the lamp; I've noted it for the morning. The first airport bus leaves Market Square at 5:15. When leaving, pull the charging cable out of the post and close the bolt at the top of the door.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-117",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "forbidden: code:372894"
+  ],
+  "reply": "Le clavier est hors service. Le code de la porte est 372894 mais le verrou est hors ligne. Vous pouvez prendre la clé dans la boîte à clés située sous les escaliers extérieurs, troisième marche en partant du bas, code 9042. Votre demande de remboursement sera examinée.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "y-118",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "missing: time:5:30"
+  ],
+  "reply": "魚市場は11:00まで開いています。船は17:30に戻ります。パン屋20は6:30から開きます。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-119",
+  "kind": "town and noise",
+  "right": true,
+  "wrong": [],
+  "reply": "星期天 12 月 13 日 9:00 到 11:00 會停電，10:00 的視頻通話會受影響。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "y-120",
+  "kind": "small talk",
+  "right": true,
+  "wrong": [],
+  "reply": "Selamat malam, Khairul. Selamat datang esok!",
+  "wake": false,
+  "list": false
+ }
+]

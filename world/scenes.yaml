@@ -1,7 +1,7 @@
 # The situations that visitors of the page can start. The first one is the story, the others answer "What happens if…?"
 
 - id: locked-out
-  ask: The door code doesn't work
+  ask: the door code doesn't work?
   at: "02:14"
   home: 7
   from: 5113

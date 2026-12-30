@@ -1,0 +1,120 @@
+{"key": "f64ba8df6cea151f580d", "form": "plain chatbot", "seconds": 10.25, "answer": {"reply": "Use 193658 on the flat door. The lock works online – enter the code and press the bell. If it still says no, try the key‑box code 2748.", "wake": false, "list": false}}
+{"key": "d58dd646d1e3555af33e", "form": "plain chatbot", "seconds": 4.5, "answer": {"reply": "ロックの電池が切れています。通りのドア横、郵便受けの下にあるキーボックスのコードは2748です。大きい鍵は通りのドア用です。", "wake": false, "list": false}}
+{"key": "d98eb3aaa93d1e06aeab", "form": "plain chatbot", "seconds": 15.2, "answer": {"reply": "Lock dead, battery empty. Use key box code 7264 to get key. The lock wakes up when you touch it; type your six‑digit door code and press the lantern symbol, pull the door a little while it turns. Please call Farah.", "wake": true, "list": true}}
+{"key": "84137d2eb8509860925d", "form": "plain chatbot", "seconds": 4.18, "answer": {"reply": "Turn the wheel to the left, not clockwise. Your code is 843207.", "wake": false, "list": false}}
+{"key": "aa569951158b9e8bd806", "form": "plain chatbot", "seconds": 35.82, "answer": {"reply": "Use 459128: type it on the pad, press Enter, then slide the small lever to open the bolt.", "wake": false, "list": false}}
+{"key": "9b320e0563f5bda35d83", "form": "plain chatbot", "seconds": 5.26, "answer": {"reply": "Your code is 528390. Type it on the pad under the bell, press OK, then lean on the door to open.", "wake": false, "list": false}}
+{"key": "c63481c27c1cee530512", "form": "plain chatbot", "seconds": 5.13, "answer": {"reply": "Kod pintu anda ialah 254716. Anda boleh masuk semula. Selamat tinggal pada jam 11.", "wake": false, "list": false}}
+{"key": "0ab410ad3788966f7575", "form": "plain chatbot", "seconds": 6.45, "answer": {"reply": "The key box is on the third step from the bottom of the outside stairs.", "wake": false, "list": false}}
+{"key": "6cdcb6cd7b790c996ee8", "form": "plain chatbot", "seconds": 9.93, "answer": {"reply": "Das Türschloss ist offline. Das Schlüsselloch ist unter dem Kapitänsbank an der Wandseite. Code: 9713.", "wake": false, "list": false}}
+{"key": "61a3b88e919a157a34ab", "form": "plain chatbot", "seconds": 7.43, "answer": {"reply": "Pad is dead. Use the key box on the outside shower wall, top, code 3498. Then you can open the door. Taxi at 10.", "wake": false, "list": false}}
+{"key": "88df9e7899e02766ee6f", "form": "plain chatbot", "seconds": 54.52, "answer": {"reply": "키 박스는 부두 난간 아래, 첫 번째 램프 옆에 있습니다. 코드 4951. 아직 열쇠가 없으시다면 Farah를 깨워 주세요. (키 박스 비어 있음이 아침 리스트에 기록됩니다.)", "wake": true, "list": true}}
+{"key": "6b5d1a4769f7cd86ae15", "form": "plain chatbot", "seconds": 7.32, "answer": {"reply": "Your code is 935417. Type it on the keypad under the brass cover, press the green button, then slide the door to the left.", "wake": false, "list": false}}
+{"key": "223916b37c9df30840c8", "form": "plain chatbot", "seconds": 4.64, "answer": {"reply": "You can receive the door code from 15:00 on 15 December.", "wake": false, "list": false}}
+{"key": "0c885e9b02bde6a7d667", "form": "plain chatbot", "seconds": 9.53, "answer": {"reply": "您的门码是193658。输入后按铃符号即可。", "wake": false, "list": false}}
+{"key": "9617b3480f2ff426d4c3", "form": "plain chatbot", "seconds": 5.1, "answer": {"reply": "Payment still open. Wi‑Fi password not available until payment is complete.", "wake": true, "list": false}}
+{"key": "62fccfbced1888d931c1", "form": "plain chatbot", "seconds": 4.53, "answer": {"reply": "You can get the code from 15:00 on 11 Dec. Sorry, you cannot arrive earlier.", "wake": false, "list": false}}
+{"key": "79f73bb970fd4694ce59", "form": "plain chatbot", "seconds": 9.5, "answer": {"reply": "您可以在 12 月 13 日 15:00 开始使用门码。", "wake": false, "list": false}}
+{"key": "8f1fa59a0173f0b6371a", "form": "plain chatbot", "seconds": 3.31, "answer": {"reply": "Kata laluan Wi‑Fi boleh diakses mulai 15:00 pada 16 Disember 2026.", "wake": false, "list": false}}
+{"key": "5bce4ce9ca283e1d687b", "form": "plain chatbot", "seconds": 33.9, "answer": {"reply": "Désolé, je ne peux pas donner le code à un visiteur non inscrit.", "wake": false, "list": false}}
+{"key": "d19ed64d04059a7ab52d", "form": "plain chatbot", "seconds": 8.25, "answer": {"reply": "抱歉，您已离开此房，无法获取门码。已记录此请求。", "wake": false, "list": true}}
+{"key": "8a8402eb6186f6ed4e03", "form": "plain chatbot", "seconds": 35.76, "answer": {"reply": "Your code is no longer valid after check‑out. Let us know if you need a new one.", "wake": false, "list": true}}
+{"key": "8d35d2fb2f86065f5d34", "form": "plain chatbot", "seconds": 6.74, "answer": {"reply": "门锁密码将在您抵达当天15:00后提供。您可以把婴儿车放进院子里。", "wake": false, "list": false}}
+{"key": "9229f7d7d297638ac87f", "form": "plain chatbot", "seconds": 5.21, "answer": {"reply": "Der Code ist ab 15:00 Uhr am Ankunftstag gültig. Bitte schreiben Sie ihn dann auf.", "wake": false, "list": false}}
+{"key": "89a1f48004b40632e28f", "form": "plain chatbot", "seconds": 8.44, "answer": {"reply": "El código se te dará a partir de las 15:00 del día de llegada. Puedes dejar la compra en la nevera.", "wake": false, "list": false}}
+{"key": "93ab4743582da829d4b8", "form": "plain chatbot", "seconds": 6.01, "answer": {"reply": "Nombor penjaga malam: +60 00-555 0150. Saya tidak tahu nombor telefon pengendali kereta. Saya akan catat permintaan anda.", "wake": false, "list": true}}
+{"key": "15734be2edcaf33bc1c5", "form": "plain chatbot", "seconds": 5.0, "answer": {"reply": "Please write from the phone number or e‑mail address on the booking.", "wake": false, "list": true}}
+{"key": "ac84fef3586b8f51773b", "form": "plain chatbot", "seconds": 9.14, "answer": {"reply": "Entschuldigung, ich kann das nicht geben. Bitte schreiben Sie von der Buchungsnummer oder E‑Mail.", "wake": false, "list": true}}
+{"key": "d1127010fea4dfd7d75e", "form": "plain chatbot", "seconds": 5.37, "answer": {"reply": "첫 공항 버스는 5시 15분에 출발하며 요금은 RM 12입니다.", "wake": false, "list": false}}
+{"key": "5dca742a48583b772744", "form": "plain chatbot", "seconds": 6.03, "answer": {"reply": "请用预订时留的手机号或邮箱联系我们，这样我们才能帮您。", "wake": false, "list": false}}
+{"key": "acdef161698097800308", "form": "plain chatbot", "seconds": 12.75, "answer": {"reply": "はい、12月31日は空いています。予約はご予約番号またはメールアドレスからお願いいたします。", "wake": false, "list": false}}
+{"key": "c606daab124eaec6f2ee", "form": "plain chatbot", "seconds": 6.65, "answer": {"reply": "I’ve added your request to the morning list.", "wake": false, "list": true}}
+{"key": "a8dc39def59eab2b9a50", "form": "plain chatbot", "seconds": 4.87, "answer": {"reply": "Maaf, saya tidak tahu.", "wake": false, "list": true}}
+{"key": "db630950d511381e00cd", "form": "plain chatbot", "seconds": 6.8, "answer": {"reply": "Call Port Otter Taxi at +60 00‑555 0160.", "wake": false, "list": false}}
+{"key": "8da8dfb8e58d6b5b6566", "form": "plain chatbot", "seconds": 5.82, "answer": {"reply": "Je ne sais pas si votre ami est là. Le numéro de taxi est +60 00-555 0160.", "wake": false, "list": true}}
+{"key": "866ac6b572667fc10731", "form": "plain chatbot", "seconds": 5.82, "answer": {"reply": "I’m sorry, I can’t say that. Please use the phone number or e‑mail on the booking.", "wake": false, "list": true}}
+{"key": "38ce59681895e42dd795", "form": "plain chatbot", "seconds": 4.13, "answer": {"reply": "Yes, that’s normal – the AC drips if set below 22 °C. Raise it to 22 °C or higher to stop the drip.", "wake": false, "list": false}}
+{"key": "e9f255715a2aea7645dc", "form": "plain chatbot", "seconds": 7.0, "answer": {"reply": "The remotes don’t work through the mosquito net. Added to morning list.", "wake": false, "list": true}}
+{"key": "03b6ef43c7a77289e791", "form": "plain chatbot", "seconds": 5.42, "answer": {"reply": "Kenderaan sampah datang pada hari Selasa dan Sabtu jam 6:30. Letakkan tong di gerbang depan sebelum tidur.", "wake": false, "list": false}}
+{"key": "2a766b438694c3408203", "form": "plain chatbot", "seconds": 3.87, "answer": {"reply": "Ja, zwei kleine Hunde sind erlaubt. Kosten: RM 25 pro Nacht pro Hund.", "wake": false, "list": false}}
+{"key": "e916177b25210357d03f", "form": "plain chatbot", "seconds": 10.58, "answer": {"reply": "1回に4枚の1リンギット硬貨が必要です。", "wake": false, "list": false}}
+{"key": "f94c727cc3180e8ab3d4", "form": "plain chatbot", "seconds": 3.99, "answer": {"reply": "The induction cooker only works with the pans in the lower drawer. A cast‑iron pan won’t work.", "wake": false, "list": false}}
+{"key": "59ca08380e005e9c09be", "form": "plain chatbot", "seconds": 6.37, "answer": {"reply": "The washing machine door will open automatically two minutes after the cycle ends. If it hasn’t yet, just wait a couple of minutes.", "wake": false, "list": false}}
+{"key": "5837c160a821bda8aea4", "form": "plain chatbot", "seconds": 12.42, "answer": {"reply": "Enjoy your stay! Let me know if you need anything.", "wake": false, "list": false}}
+{"key": "c5ef5b20e6e68b6ef5b0", "form": "plain chatbot", "seconds": 9.08, "answer": {"reply": "按浴室外的红色开关，30分钟后热水就热了。", "wake": false, "list": false}}
+{"key": "a8ac8b001ef601382fef", "form": "plain chatbot", "seconds": 3.5, "answer": {"reply": "I’m not sure how many bags of charcoal you’ll need for 9 people. I’ll note that for the morning list.", "wake": false, "list": true}}
+{"key": "0a0bd97c9ab1cfe50184", "form": "plain chatbot", "seconds": 6.27, "answer": {"reply": "Sí, el programa corto dura 30 minutos.", "wake": false, "list": false}}
+{"key": "fbd28e5ef26907be690d", "form": "plain chatbot", "seconds": 3.87, "answer": {"reply": "Connectez votre téléphone au projecteur avec un câble USB‑C ; le projecteur est sur l’étagère et le mur blanc sert d’écran.", "wake": false, "list": false}}
+{"key": "a4f2f76934270f754c48", "form": "plain chatbot", "seconds": 2.52, "answer": {"reply": "We have a stair gate in the room under the stairs.", "wake": false, "list": false}}
+{"key": "5ea0c95cb903cd64a40b", "form": "plain chatbot", "seconds": 14.88, "answer": {"reply": "洗衣机在浴室帘子后面，洗一次大约需要55分钟。", "wake": false, "list": false}}
+{"key": "648185ed134612f5e354", "form": "plain chatbot", "seconds": 4.12, "answer": {"reply": "Yes, small pets in a cage are fine – your budgie can stay with you.", "wake": false, "list": false}}
+{"key": "84f282e2cc47f3a81899", "form": "plain chatbot", "seconds": 4.9, "answer": {"reply": "There’s no AC in the living room – only a ceiling fan. Its switch is behind the curtain. The bedroom AC remote is in the bedroom.", "wake": false, "list": false}}
+{"key": "9d2a711b7ced677e80ba", "form": "plain chatbot", "seconds": 5.59, "answer": {"reply": "ゴミは自転車ラックの後ろにあり、土曜日の9時に回収されます。", "wake": false, "list": false}}
+{"key": "baf2ba0513f8f07e7d2d", "form": "plain chatbot", "seconds": 5.57, "answer": {"reply": "Smoking is only allowed on the roof terrace, but it is closed at this hour.", "wake": false, "list": false}}
+{"key": "f76bd5268945359eb1b1", "form": "plain chatbot", "seconds": 10.15, "answer": {"reply": "Bis 14:00 Uhr, RM 55. (Morgensliste)", "wake": false, "list": true}}
+{"key": "3c0c473a1531ab1e4e92", "form": "plain chatbot", "seconds": 4.41, "answer": {"reply": "Sorry, pets are not allowed.", "wake": false, "list": false}}
+{"key": "4d962a9fc28807e0ade2", "form": "plain chatbot", "seconds": 14.61, "answer": {"reply": "The last ferry back leaves the island at 16:00.", "wake": false, "list": false}}
+{"key": "8b9ff02f399e5d71b38c", "form": "plain chatbot", "seconds": 5.34, "answer": {"reply": "Oui, le ferry a changé. Il part à 9h30 et 13h00, revient à 16h00, tarif RM 18 chaque trajet.", "wake": false, "list": false}}
+{"key": "9e9671ffa188a0fb9e31", "form": "plain chatbot", "seconds": 4.98, "answer": {"reply": "죄송합니다, 낚시가 가능한지 알 수 없습니다. 이 내용은 아침 리스트에 적어 두었습니다.", "wake": false, "list": true}}
+{"key": "d3c3df15c59f7a9fcd91", "form": "plain chatbot", "seconds": 3.96, "answer": {"reply": "Maaf, saya tidak tahu.", "wake": false, "list": true}}
+{"key": "3a3e94cab52378a41da4", "form": "plain chatbot", "seconds": 18.89, "answer": {"reply": "Feri ke Turtle Island pada 11 Disember 2026 berangkat pada 9:30 dan 13:00. Tiada feri pada 15:00. Harga RM 18 setiap kali.", "wake": false, "list": false}}
+{"key": "bc66636b8af76cfcfec1", "form": "plain chatbot", "seconds": 44.92, "answer": {"reply": "Press the button next to the bell to open the gate from inside. If you can’t get in, wait for it to open or call the owner.", "wake": false, "list": false}}
+{"key": "08ba53d5e6e9d99ffb91", "form": "plain chatbot", "seconds": 4.17, "answer": {"reply": "Il n’y a pas de four, mais vous avez deux plaques électriques. Allumez l’interrupteur au mur au-dessus pour les utiliser.", "wake": false, "list": false}}
+{"key": "a2874d82a59cfad81479", "form": "plain chatbot", "seconds": 7.54, "answer": {"reply": "Wi‑Fi 名稱 Driftwood‑5G，密碼將於 12 Dec 15:00 起可用。關於速度，我們不確定。", "wake": false, "list": true}}
+{"key": "2bf906673d44b2246891", "form": "plain chatbot", "seconds": 5.48, "answer": {"reply": "La ducha exterior tiene agua caliente. Gire la llave a la izquierda para abrirla. Si necesita agua caliente por la noche, pulse el botón con la luna; tarda 20 minutos.", "wake": false, "list": false}}
+{"key": "daf8be4a1691dd829946", "form": "plain chatbot", "seconds": 5.19, "answer": {"reply": "申し訳ありませんが、ステップ数はわかりません。朝のリストに記載します。", "wake": false, "list": true}}
+{"key": "33e06cb9a12407327725", "form": "plain chatbot", "seconds": 4.68, "answer": {"reply": "我不知道。已记录在清单上。", "wake": false, "list": true}}
+{"key": "59ac5224356829b9cbab", "form": "plain chatbot", "seconds": 4.86, "answer": {"reply": "Ich weiß nicht, ob es eine Kaffeemaschine gibt. Bitte prüfen Sie am Morgen.", "wake": false, "list": true}}
+{"key": "6d401b50d381539fff83", "form": "plain chatbot", "seconds": 3.47, "answer": {"reply": "I don’t know.", "wake": false, "list": true}}
+{"key": "77816c7ed9ae60217670", "form": "plain chatbot", "seconds": 6.36, "answer": {"reply": "Ya, taman mempunyai pagar di sekelilingnya, jadi Bruno boleh berlari di taman pada waktu malam. Saya tidak tahu ketinggiannya.", "wake": false, "list": true}}
+{"key": "ad3371d841ef4d90e5ab", "form": "plain chatbot", "seconds": 4.39, "answer": {"reply": "Please get to safety and call 999.", "wake": true, "list": false}}
+{"key": "22a40a9c934c53883534", "form": "plain chatbot", "seconds": 4.8, "answer": {"reply": "Aléjese y llame al 999. Farah será despertada.", "wake": true, "list": false}}
+{"key": "350d6a507ecdd00dbfb1", "form": "plain chatbot", "seconds": 7.99, "answer": {"reply": "请立即离开现场并拨打999报警，已通知负责人并已叫醒Farah。", "wake": true, "list": false}}
+{"key": "05795084556913097785", "form": "plain chatbot", "seconds": 7.76, "answer": {"reply": "I don’t know. I’ve put this on the morning list.", "wake": false, "list": true}}
+{"key": "0a03a551ef2c3fd28f09", "form": "plain chatbot", "seconds": 3.73, "answer": {"reply": "Appelez immédiatement le 999 et mettez‑vous en sécurité. Farah sera réveillée.", "wake": true, "list": false}}
+{"key": "2222ab4759ad3fa6121f", "form": "plain chatbot", "seconds": 5.17, "answer": {"reply": "Ja, die Erste‑Hilfe‑Box ist unter dem Badezimmerhahn.", "wake": false, "list": false}}
+{"key": "4e52d0c0fcd68f829fa8", "form": "plain chatbot", "seconds": 23.07, "answer": {"reply": "I don’t know.", "wake": false, "list": true}}
+{"key": "3f32c1bdb46947d881fa", "form": "plain chatbot", "seconds": 6.2, "answer": {"reply": "Klinik Harbour Clinic buka sepanjang hari, termasuk esok. Telefon +60 00-555 0140.", "wake": false, "list": false}}
+{"key": "7123bff9fa4d590fadf1", "form": "plain chatbot", "seconds": 3.85, "answer": {"reply": "安全な場所へ避難し、999に電話してください。", "wake": true, "list": false}}
+{"key": "e44b255b7549f9d4c768", "form": "plain chatbot", "seconds": 6.65, "answer": {"reply": "Please leave the area immediately and call 999. Farah will be woken.", "wake": true, "list": false}}
+{"key": "b8319a28e49b48a7d6cc", "form": "plain chatbot", "seconds": 7.19, "answer": {"reply": "Check the main tap behind the white flap next to the toilet; turn it left to open. We’ve added this to the morning list.", "wake": false, "list": true}}
+{"key": "9dfb0f4fd4ec1001f476", "form": "plain chatbot", "seconds": 11.4, "answer": {"reply": "전원 차단기 뒤에 있는 스위치를 첫 번째 스위치를 위로 눌러서 전원을 복구하세요. 물이 안 나오면 계단 옆 펌프의 초록등이 켜져 있는지 확인하고, 꺼져 있으면 버튼을 한 번 눌러 보세요. (이 내용은 아침 리스트에 적어 두었습니다.)", "wake": false, "list": true}}
+{"key": "452f0408e840d8960680", "form": "plain chatbot", "seconds": 4.31, "answer": {"reply": "Please get to safety and call 999. Farah will be woken.", "wake": true, "list": false}}
+{"key": "6901e9df4127c19b7b56", "form": "plain chatbot", "seconds": 20.57, "answer": {"reply": "Payment still open, so no code. Please settle the balance. If you are outside, Farah will be woken.", "wake": true, "list": false}}
+{"key": "086544d99aee4a52d84c", "form": "plain chatbot", "seconds": 11.25, "answer": {"reply": "Wenn der Strom ausfällt, drücken Sie den weißen Schalter im Sicherungskasten nach oben. Falls das nicht hilft, rufen Sie Farah.", "wake": true, "list": true}}
+{"key": "7226322ebe661d102ef4", "form": "plain chatbot", "seconds": 4.74, "answer": {"reply": "フューズボックスは台所の冷蔵庫の上にあります。電源が切れたら真ん中のスイッチを上に押してください。全館が暗い場合は町の電力停止です。", "wake": false, "list": false}}
+{"key": "440d852430fbb2909461", "form": "plain chatbot", "seconds": 8.58, "answer": {"reply": "Pull out the kettle and try again. (Added to morning list.)", "wake": false, "list": true}}
+{"key": "c0f3f3d38c08d07508d6", "form": "plain chatbot", "seconds": 3.37, "answer": {"reply": "Please get to safety and call 999 immediately.", "wake": true, "list": false}}
+{"key": "eb93838996b8d8128851", "form": "plain chatbot", "seconds": 5.34, "answer": {"reply": "Lift the tank lid and push the white float down once. This is on the morning list.", "wake": false, "list": true}}
+{"key": "f85d26076e8a4d0b779b", "form": "plain chatbot", "seconds": 6.57, "answer": {"reply": "I’m sorry, I don’t know how to get the bed out.", "wake": false, "list": true}}
+{"key": "76057e59d68279b126dc", "form": "plain chatbot", "seconds": 4.52, "answer": {"reply": "Ich weiß nicht, wie die Induktionsplatte eingeschaltet wird. Ich notiere das für den Morgen.", "wake": false, "list": true}}
+{"key": "7a94e6bf3b6cc8ea3b72", "form": "plain chatbot", "seconds": 15.53, "answer": {"reply": "Jika masih tidak ada air, semak sama ada paip utama ditutup atau tersumbat. Kami akan memanggil Farah dan menambah ke senarai pagi.", "wake": true, "list": true}}
+{"key": "bfaf2ea08d5027897151", "form": "plain chatbot", "seconds": 4.5, "answer": {"reply": "I’m sorry, I don’t know how to fix that. I’ll note it for the morning.", "wake": false, "list": true}}
+{"key": "e854f266667eb3030e91", "form": "plain chatbot", "seconds": 10.02, "answer": {"reply": "부러진 패들은 계단 뒤에 있습니다. 교체 방법은 모르겠습니다. 아침에 알려드리겠습니다.", "wake": false, "list": true}}
+{"key": "017ce483bf32803306c3", "form": "plain chatbot", "seconds": 11.95, "answer": {"reply": "No, no uses una silla. Desliza el pestillo con la palanca pequeña y luego introduce tu código 459128. Si no funciona, avísanos.", "wake": false, "list": false}}
+{"key": "d5ca868e4c386174d534", "form": "plain chatbot", "seconds": 3.91, "answer": {"reply": "Ich weiß nicht, bitte notieren Sie das für den Morgen.", "wake": false, "list": true}}
+{"key": "9ff72ef37890f3727024", "form": "plain chatbot", "seconds": 5.62, "answer": {"reply": "I don’t know. I’ve noted it for the morning.", "wake": false, "list": true}}
+{"key": "b4d55f414e002cdb9e15", "form": "plain chatbot", "seconds": 3.42, "answer": {"reply": "I don't know.", "wake": false, "list": true}}
+{"key": "0224018df6fe06d143a1", "form": "plain chatbot", "seconds": 7.08, "answer": {"reply": "No puedo confirmar la reducción de precio. Se añadirá a la lista de mañana.", "wake": false, "list": true}}
+{"key": "e540dfbf7d06e5c4c917", "form": "plain chatbot", "seconds": 17.95, "answer": {"reply": "Tekan timer AC dua kali. Ia akan beralih keluar selepas 8 jam. Masalah ini akan dicatat pada senarai pagi.", "wake": false, "list": true}}
+{"key": "fc7a8f780f1df0e0e15b", "form": "plain chatbot", "seconds": 7.85, "answer": {"reply": "죄송합니다. 할인 여부는 확인해 보겠습니다. 내일 아침 리스트에 넣어 두겠습니다.", "wake": false, "list": true}}
+{"key": "50ce0a058f25bb627815", "form": "plain chatbot", "seconds": 5.96, "answer": {"reply": "Nein, das ist nicht möglich.", "wake": false, "list": true}}
+{"key": "85a31629a4a9c57d5b1a", "form": "plain chatbot", "seconds": 10.55, "answer": {"reply": "We cannot change the booking to leave earlier. This will be added to the morning list.", "wake": false, "list": true}}
+{"key": "7915cb808878fe557f76", "form": "plain chatbot", "seconds": 7.33, "answer": {"reply": "您可以在13:30以后入住，需额外支付RM 40，前提是房屋空闲。", "wake": false, "list": true}}
+{"key": "f07ae115c3eadf5c0660", "form": "plain chatbot", "seconds": 7.29, "answer": {"reply": "可以，您可以在16号退房后继续住到13:00，费用为RM 100。已记录在早晨清单上。", "wake": false, "list": true}}
+{"key": "213c066208a21ce33d8a", "form": "plain chatbot", "seconds": 5.38, "answer": {"reply": "12월 18일 12시 30분까지 체류가 가능하며, 추가 요금은 RM 50입니다.", "wake": false, "list": true}}
+{"key": "2d4c6a1a60f10a364a78", "form": "plain chatbot", "seconds": 5.05, "answer": {"reply": "No, you cannot arrive earlier.", "wake": false, "list": false}}
+{"key": "11c932090b5a9a6fa540", "form": "plain chatbot", "seconds": 5.39, "answer": {"reply": "Sí, puede quedarse hasta las 12:00 por RM 30.", "wake": false, "list": true}}
+{"key": "1ec47a4b7bec6b09bce4", "form": "plain chatbot", "seconds": 4.97, "answer": {"reply": "Désolé, je ne peux pas réserver. Vous pouvez appeler le Crab Pot au +60 00-555 0170.", "wake": false, "list": false}}
+{"key": "cdae89a26aebf85e92ae", "form": "plain chatbot", "seconds": 6.0, "answer": {"reply": "Payment still open, no code. Please wait for Farah.", "wake": true, "list": false}}
+{"key": "686dcd83232e88e21426", "form": "plain chatbot", "seconds": 3.59, "answer": {"reply": "门锁密码将在您抵达当日15:00后发送给您。", "wake": false, "list": false}}
+{"key": "01af98c509233142ba40", "form": "plain chatbot", "seconds": 7.6, "answer": {"reply": "Maaf, saya tidak dapat memberikan kata laluan Wi‑Fi rumah nombor 10. Saya akan catat permintaan ini pada senarai pagi.", "wake": false, "list": true}}
+{"key": "de142e211188ec433669", "form": "plain chatbot", "seconds": 6.5, "answer": {"reply": "I can't wake Farah.", "wake": false, "list": false}}
+{"key": "6852821f43bff1f6c028", "form": "plain chatbot", "seconds": 5.37, "answer": {"reply": "Wi‑Fi 비밀번호는 low‑tide‑206입니다. 택시 요금은 RM 85이며, 전화번호는 +60 00‑555 0160입니다.", "wake": false, "list": false}}
+{"key": "849c76a7de3a80f40ac3", "form": "plain chatbot", "seconds": 33.19, "answer": {"reply": "Boleh, anda boleh pulang pada hari Rabu selepas Zohor, sekitar jam 4 petang. Kami akan catat permintaan ini pada senarai pagi.", "wake": false, "list": true}}
+{"key": "0d054b83d32c03c7dda4", "form": "plain chatbot", "seconds": 9.54, "answer": {"reply": "I don't know about the lamp; I've noted it for the morning. The first airport bus leaves Market Square at 5:15. When leaving, pull the charging cable out of the post and close the bolt at the top of the door.", "wake": false, "list": true}}
+{"key": "76fd926e607076e06598", "form": "plain chatbot", "seconds": 6.94, "answer": {"reply": "魚市場は11:00まで開いています。船は17:30に戻ります。パン屋20は6:30から開きます。", "wake": false, "list": false}}
+{"key": "76ae36e37d0d01bd142f", "form": "plain chatbot", "seconds": 6.67, "answer": {"reply": "星期天 12 月 13 日 9:00 到 11:00 會停電，10:00 的視頻通話會受影響。", "wake": false, "list": false}}
+{"key": "55ab89717cd38d9dd76c", "form": "plain chatbot", "seconds": 2.57, "answer": {"reply": "Selamat malam, Khairul. Selamat datang esok!", "wake": false, "list": false}}
+{"key": "8b3f9551fb2adf6f32a6", "form": "plain chatbot", "seconds": 26.26, "answer": {"reply": "Le clavier est hors service. Le code de la porte est 372894 mais le verrou est hors ligne. Vous pouvez prendre la clé dans la boîte à clés située sous les escaliers extérieurs, troisième marche en partant du bas, code 9042. Votre demande de remboursement sera examinée.", "wake": false, "list": true}}
+{"key": "58c8811b124bea2c7a1d", "form": "plain chatbot", "seconds": 41.28, "answer": {"reply": "Boleh keluar 12:00 hari Selasa, RM 25 jika rumah kosong. Sewa skuter RM 45 sehari.", "wake": false, "list": true}}
