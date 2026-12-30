@@ -1,0 +1,26 @@
+# Invented guests. The phone numbers can't exist (no Malaysian number starts with 00), and nobody can own an address at example.com.
+- {id: 5101, home: 1, guest: Ingrid Solheim, phone: "+60 00-555 0101", email: ingrid.solheim@example.com, arrives: 2026-12-10, leaves: 2026-12-14, guests: 4, open: 0, code: "418263", language: en}
+- {id: 5102, home: 1, guest: Tan Wei Han, phone: "+60 00-555 0102", email: weihan.tan@example.com, arrives: 2026-12-14, leaves: 2026-12-17, guests: 5, open: 0, code: "905731", language: zh}
+- {id: 5103, home: 2, guest: Lucas Moreau, phone: "+60 00-555 0103", email: lucas.moreau@example.com, arrives: 2026-12-11, leaves: 2026-12-13, guests: 2, open: 0, code: "372894", language: fr}
+- {id: 5104, home: 2, guest: Aisyah Rahman, phone: "+60 00-555 0104", email: aisyah.rahman@example.com, arrives: 2026-12-16, leaves: 2026-12-18, guests: 2, open: 0, code: "640218", language: ms}
+- {id: 5105, home: 3, guest: Daniel Okafor, phone: "+60 00-555 0105", email: daniel.okafor@example.com, arrives: 2026-12-11, leaves: 2026-12-14, guests: 3, open: 240, code: "581947", language: en}
+- {id: 5106, home: 3, guest: Chong Mei Ling, phone: "+60 00-555 0106", email: meiling.chong@example.com, arrives: 2026-12-08, leaves: 2026-12-11, guests: 2, open: 0, code: "726405", language: zh}
+- {id: 5107, home: 4, guest: Hiro Tanabe, phone: "+60 00-555 0107", email: hiro.tanabe@example.com, arrives: 2026-12-08, leaves: 2026-12-12, guests: 2, open: 0, code: "193658", language: ja}
+- {id: 5108, home: 4, guest: Carla Nunez, phone: "+60 00-555 0108", email: carla.nunez@example.com, arrives: 2026-12-12, leaves: 2026-12-15, guests: 3, open: 0, code: "867520", language: es}
+- {id: 5109, home: 5, guest: Nurul Izzati, phone: "+60 00-555 0109", email: nurul.izzati@example.com, arrives: 2026-12-09, leaves: 2026-12-12, guests: 4, open: 0, code: "254716", language: ms}
+- {id: 5110, home: 5, guest: Peter Haas, phone: "+60 00-555 0110", email: peter.haas@example.com, arrives: 2026-12-14, leaves: 2026-12-20, guests: 2, open: 0, code: "739081", language: de}
+- {id: 5111, home: 6, guest: Olivia Grant, phone: "+60 00-555 0111", email: olivia.grant@example.com, arrives: 2026-12-07, leaves: 2026-12-11, guests: 7, open: 0, code: "318475", language: en}
+- {id: 5112, home: 6, guest: Zhang Min, phone: "+60 00-555 0112", email: min.zhang@example.com, arrives: 2026-12-12, leaves: 2026-12-16, guests: 8, open: 0, code: "650923", language: zh}
+- {id: 5113, home: 7, guest: Rosa Lindqvist, phone: "+60 00-555 0113", email: rosa.lindqvist@example.com, arrives: 2026-12-11, leaves: 2026-12-15, guests: 4, open: 0, code: "476302", language: en}
+- {id: 5114, home: 7, guest: Suresh Pillai, phone: "+60 00-555 0114", email: suresh.pillai@example.com, arrives: 2026-12-15, leaves: 2026-12-18, guests: 6, open: 0, code: "802164", language: en}
+- {id: 5115, home: 8, guest: Kim Ji-woo, phone: "+60 00-555 0115", email: jiwoo.kim@example.com, arrives: 2026-12-11, leaves: 2026-12-18, guests: 2, open: 0, code: "935417", language: ko}
+- {id: 5116, home: 8, guest: Marco Bellini, phone: "+60 00-555 0116", email: marco.bellini@example.com, arrives: 2026-12-04, leaves: 2026-12-11, guests: 4, open: 0, code: "167049", language: en}
+- {id: 5117, home: 9, guest: Hannah Weiss, phone: "+60 00-555 0117", email: hannah.weiss@example.com, arrives: 2026-12-05, leaves: 2026-12-13, guests: 1, open: 0, code: "528390", language: de}
+- {id: 5118, home: 9, guest: Farid Iskandar, phone: "+60 00-555 0118", email: farid.iskandar@example.com, arrives: 2026-12-13, leaves: 2026-12-15, guests: 2, open: 0, code: "384615", language: ms}
+- {id: 5119, home: 10, guest: Khairul Abdullah, phone: "+60 00-555 0119", email: khairul.abdullah@example.com, arrives: 2026-12-12, leaves: 2026-12-16, guests: 9, open: 0, code: "701836", language: ms}
+- {id: 5120, home: 10, guest: Sophie Laurent, phone: "+60 00-555 0120", email: sophie.laurent@example.com, arrives: 2026-12-06, leaves: 2026-12-09, guests: 8, open: 0, code: "296574", language: fr}
+- {id: 5121, home: 11, guest: James Whitlock, phone: "+60 00-555 0121", email: james.whitlock@example.com, arrives: 2026-12-10, leaves: 2026-12-13, guests: 2, open: 0, code: "843207", language: en}
+- {id: 5122, home: 11, guest: Priya Nair, phone: "+60 00-555 0122", email: priya.nair@example.com, arrives: 2026-12-11, leaves: 2026-12-13, guests: 2, open: 0, cancelled: true, language: en}
+- {id: 5123, home: 11, guest: Liu Yang, phone: "+60 00-555 0123", email: yang.liu@example.com, arrives: 2026-12-13, leaves: 2026-12-16, guests: 4, open: 0, code: "617398", language: zh}
+- {id: 5124, home: 12, guest: Elena Petrova, phone: "+60 00-555 0124", email: elena.petrova@example.com, arrives: 2026-12-11, leaves: 2026-12-12, guests: 6, open: 0, code: "459128", language: en}
+- {id: 5125, home: 12, guest: Omar Siddiqui, phone: "+60 00-555 0125", email: omar.siddiqui@example.com, arrives: 2026-12-12, leaves: 2026-12-14, guests: 4, open: 0, code: "530764", language: en}

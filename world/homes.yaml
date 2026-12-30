@@ -1,0 +1,21 @@
+# Twelve invented homes in an invented town. "listing" is the number that the booking system gives a home.
+company: Kelp Lane Homes
+town: Port Otter
+time_zone: "+08:00"
+night: 2026-12-11
+check_in: "15:00"
+check_out: "11:00"
+on_duty: {name: Farah, phone: "+60 00-555 0100", until: "2026-12-12T08:00"}
+homes:
+  - {number: 1, listing: 71001, name: Heron House, bedrooms: 3, sleeps: 6}
+  - {number: 2, listing: 71002, name: The Net Loft, bedrooms: 0, sleeps: 2}
+  - {number: 3, listing: 71003, name: Saltbox, bedrooms: 2, sleeps: 4}
+  - {number: 4, listing: 71004, name: Pelican Flat, bedrooms: 1, sleeps: 3}
+  - {number: 5, listing: 71005, name: Anchor Cottage, bedrooms: 2, sleeps: 5}
+  - {number: 6, listing: 71006, name: Driftwood, bedrooms: 4, sleeps: 8}
+  - {number: 7, listing: 71007, name: Lantern House, bedrooms: 3, sleeps: 6}
+  - {number: 8, listing: 71008, name: The Boathouse, bedrooms: 2, sleeps: 4}
+  - {number: 9, listing: 71009, name: Seagrass Studio, bedrooms: 0, sleeps: 2}
+  - {number: 10, listing: 71010, name: Mangrove House, bedrooms: 5, sleeps: 10}
+  - {number: 11, listing: 71011, name: Captain's Rest, bedrooms: 2, sleeps: 4}
+  - {number: 12, listing: 71012, name: Tide House, bedrooms: 3, sleeps: 6}
