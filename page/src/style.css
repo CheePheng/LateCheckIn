@@ -17,3 +17,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--text); background: var(--sky); color: var(--on-night); }
+:root { --display: "Alegreya Variable", Georgia, serif; --paper: #f6f0e1; --rule: #dfd5bd; --ink: #1c2a32; --ink-soft: #55656d; --lamp: #ffd36e; }
+h1, h2, h3, p { text-wrap: pretty; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }

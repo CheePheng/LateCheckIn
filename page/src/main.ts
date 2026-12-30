@@ -1,3 +1,4 @@
+import "@fontsource-variable/alegreya";
 import "@fontsource-variable/onest";
 import "./style.css";
 import { createApp } from "vue";
