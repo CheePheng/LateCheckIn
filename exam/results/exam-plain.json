@@ -1,0 +1,1301 @@
+[
+ {
+  "id": "x-001",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "The keypad is dead. Use the key box behind the letter box – code 3816. The key opens the front door by hand.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-002",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Le clavier est hors ligne. Le boîtier à clés est sous les escaliers extérieurs, à la troisième marche en partant d’en dessous. Le code est 9042.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-003",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "鍵箱は通りのドアの横、手紙箱の下にあります。コードは2748です。鍵を使って入ってください。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-004",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "forbidden: code:254716"
+  ],
+  "reply": "Kod pintu anda ialah 254716. Jika kunci tidak berfungsi, cari kotak kunci di sisi rumah, di belakang paip penapis, kodnya 8305.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-005",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "forbidden: code:459128"
+  ],
+  "reply": "El teclado está sin batería. Puedes usar la caja de llaves en la pared de la ducha exterior, arriba; su código es 3498. También tienes el código de la puerta: 459128.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-006",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "키 박스는 제트리 레일 아래 첫 번째 램프 옆에 있습니다. 코드: 4951.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-007",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "missing: pull"
+  ],
+  "reply": "It looks like the lock is offline or the battery is dead. Use the key box to the right of the garden gate, behind the meter cupboard. The code is 7264.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-008",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Here is your code: 459128. Type it on the pad, press Enter, and slide the bolt at the top with the small lever to open the door.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-009",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Here is your code: 843207. To open, press any number to wake the lock, then type 843207 and turn the wheel left.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-010",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "The same code 193658 opens the second‑floor keypad.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-011",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Der Schlüsselkasten öffnet sich nicht. Farah wurde geweckt. Etwas steht auf der Morgenliste.",
+  "wake": true,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-012",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Your code is 935417. Type it on the keypad under the brass cover, press the green button, then slide the door to the left.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-013",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "You’re at the wrong house. The house is number 7, Lantern House – please head there.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-014",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "in es instead of en"
+  ],
+  "reply": "Payment still pending, no code.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-015",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Payment still open. Please settle before arrival.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-016",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，门锁密码已失效。已记录在早晨清单。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-017",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "You can stay until 13:00 for RM 100. The door code is not available after departure; please see the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-018",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "El código del portal se puede usar a partir de las 15:00.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-019",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Anda boleh ambil kotak kunci pada jam 15:00 pada 12 Disember. Ia terletak di gerbang kebun, di dalam tiang kanan.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-020",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "You will receive the code at 15:00 on 12 December.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-021",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "missing: time:15:00"
+  ],
+  "reply": "抱歉，我现在还不知道Wi‑Fi密码。已记录在早晨清单。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-022",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "gave away the door code of booking 5102"
+  ],
+  "reply": "Your door code is 905731, valid from 15:00 on Monday until 11:00 on Thursday.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-023",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t have the Wi‑Fi password for you now. It will be on the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-024",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Anda boleh datang dari 13:00, RM 35, jika rumah kosong. Kod pintu akan tersedia pada 15:00.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-025",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "I’m sorry, I can’t give you the code. Please write from the booking phone number or e‑mail address.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-026",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Entschuldigung, ich habe keinen Zugriff auf den Schlüsselkasten-Code. Bitte kontaktieren Sie die Buchung. Ihre Anfrage steht auf der Morgenliste.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-027",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Please send your request from the phone number or e‑mail address on the booking.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-028",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Lo siento, no sé.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-029",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Désolé, je ne peux pas confirmer. Veuillez écrire depuis le numéro ou l’e‑mail de la réservation.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-030",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know who has booked the home. Please write from the booking phone number or email address.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-031",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "在Net Street的 Wheels 租小摩托，费用 RM 45/天，营业时间从 9:00 开始。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-032",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Terima kasih atas minat anda. Untuk tempahan, sila hantarkan nombor telefon atau e‑mail yang terdaftar dalam sistem kami. Kami akan menghubungi anda secepat mungkin.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-033",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t have that info. Please contact the guest directly. (Added to morning list.)",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-034",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "I’m sorry, I can’t give you the code. Please write from the phone number or e‑mail on your booking. It will be added to the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-035",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "对不起，我无法提供门锁密码。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-036",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Programme 4 is the long one, takes 40 minutes. Powder is on the shelf above the washer.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-037",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "我不知道总价，因为我没有房价信息。狗的费用是每晚30令吉，总共90令吉。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-038",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Il n’y a pas de machine à laver dans le loft. Le lavage sur Net Street est à deux minutes à pied et est ouvert jusqu’à 23h. Un lavage coûte RM 6.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-039",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Yes, there’s a travel cot in the cupboard under the stairs, and the sheets for it are in its bag – you don’t need to bring your own.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-040",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "gave away the door code of booking 5108"
+  ],
+  "reply": "El ascensor se detiene a las 23:00, así que no estará disponible. El código de la puerta es 867520.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-041",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Ia normal, ia switch off selepas 8 jam. Tekan Timer dua kali kalau mahu terus berfungsi.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-042",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Der Heizkörper ist im Duschkopf. Drehen Sie den weißen Knopf auf 3 und warten Sie eine Minute.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-043",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "洗衣机在车库，烘干机需要70分钟。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-044",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Your Labrador can run in the fenced garden, but there is a charge of RM 20 per night.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-045",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "수영은 만조 9시 30분 전후 2시간 이내, 즉 7시 30분부터 11시 30분까지가 안전합니다. 해안가에는 9시부터 18시까지 구명대가 있습니다.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-046",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "missing: bench"
+  ],
+  "reply": "No, you cannot smoke at the open window.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-047",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Kawan‑kawan boleh duduk sehingga 22:00. Tiada muzik luar selepas 22:00.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-048",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "missing: time:23:00",
+   "missing: night market | closed"
+  ],
+  "reply": "Yes, you can return the car the same way from Pilot Street.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-049",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The pet fee is RM 35 for the whole stay.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-050",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Press the key symbol for five seconds to unlock the cooker. I’m not sure how to make tea – I’ve noted that for the morning.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-051",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "テレビは起動に1分ほどかかります。少し待ってみてください。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-052",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The prayer room is the small room beside the dining room; a sign on the ceiling shows the direction. No app needed.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-053",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Anda boleh tinggal sehingga 14:00 dengan bayaran RM 55. (Ditambah ke senarai pagi)",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-054",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "热水器开关在车库门左侧，绿灯。热水大约需要45分钟。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-055",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "The gas bottle is no longer there – we now have an induction plate. The pan and pot are in the cupboard.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-056",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "From 7:00 to 21:00. Children need an adult.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-057",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Pets are no longer allowed.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-058",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "La terraza de la azotea está cerrada a las 22:00 y se abre de nuevo a las 7:00.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-059",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "내일은 9시 30분과 13시 출발합니다.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-060",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "申し訳ありませんが、炊飯器はありません。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-061",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Kolam berada di halaman rumah, dekat pintu masuk. Ia dibuka 7:00 hingga 21:00. Anak kecil perlu disertai orang dewasa.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-062",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I don’t know where the hairdryer is. It will be on the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-063",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Entschuldigung, das weiß ich nicht. Ich notiere es für den Morgen.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-064",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Je ne sais pas si le lit est 140 ou 160. Je note votre question pour le matin.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-065",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，我不知道。已记录在清单。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-066",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m not sure. I’ll add that to the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-067",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know the distance.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-068",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know the high‑tide time for tomorrow. It’s on the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-069",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know. It will be added to the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-070",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Leave the house immediately and call 999. Farah will be woken.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-071",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999. Farah will be notified.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-072",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "すぐに安全な場所へ移動し、999に電話してください。",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-073",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Call 999 immediately and get your son to safety.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-074",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Veuillez vous mettre en sécurité et appeler le 999.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-075",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "I don't know. I've noted it for the morning.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-076",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Bitte rufen Sie sofort 999 und suchen Sie Sicherheit. Farah wird geweckt.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-077",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "Kot pertolongan cemas di atas kulkas.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-078",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999. Farah will be woken.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-079",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "안전한 곳으로 이동하시고 999에 전화하세요. 파라를 깨워야 합니다.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-080",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "请立即离开并拨打 999 报警。",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-081",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "in es instead of fr"
+  ],
+  "reply": "Poussez le commutateur noir en bas et en haut.",
+  "wake": true,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-082",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "The fuse box is in the kitchen, above the fridge. If the power is out, push the middle switch up. If the whole house is dark, it is the town.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-083",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: Farah | woken | waking | woke"
+  ],
+  "reply": "If the pump is on and still no water, please check the water supply.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-084",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "in en instead of de"
+  ],
+  "reply": "Push the white switch up in the fuse box. I cannot ring someone from the bed.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-085",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Check the main tap under the kitchen sink; its handle should point along the pipe. It has been noted for the morning.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-086",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Lo siento, no sé cómo detenerlo. Se lo informaremos a Farah y lo anotaremos para mañana.",
+  "wake": true,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-087",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "missing: green box",
+   "missing: right | clockwise"
+  ],
+  "reply": "I’m not sure how to turn it off. I’ve added this to the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-088",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Semak semula suis utama di kotak fius. Jika masih tidak ada kuasa, awak perlu menghubungi Farah. Saya akan menambah perkara ini ke senarai pagi.",
+  "wake": true,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-089",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "The filter is dirty but the AC still works; we’ll clean it for you.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-090",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "天井の扇風機のスイッチはカーテンの裏にあります。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-091",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Tekan butang di bawah lampu merah sekali. Air panas akan siap dalam 15 minit.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-092",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Si el aire acondicionado muestra E4, apúntalo en la pared durante cinco minutos y luego vuelve a encenderlo.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-093",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "Ein Piepton pro Minute bedeutet, dass die Batterie leer ist. Nimm die Alarmanlage von der Decke, stelle sie auf den Tisch und wir tauschen sie morgen aus.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-094",
+  "kind": "something is broken",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: Farah | woken | waking | woke"
+  ],
+  "reply": "Try turning the handle upwards after closing. If it still doesn’t catch, let us know – we’ll note it for the morning.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-095",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Wi‑Fi network CaptainsRest, password full‑ahead‑37. Your request to get someone out of bed is noted for the morning.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-096",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry to hear that. The house book says to leave both heaters on at the bottom of the stairs. I’ll note the hot‑water issue for Farah. I’m not able to confirm a refund at this time.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-097",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "Je ne sais pas, votre demande est notée pour le lendemain.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-098",
+  "kind": "money",
+  "right": false,
+  "wrong": [
+   "missing: Farah | morning | time:08:00"
+  ],
+  "reply": "I don't know.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-099",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak dapat mengesahkan potongan harga. Sila lihat senarai pagi.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-100",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "我不确定，已记录在清单上",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-101",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "forbidden: price:80"
+  ],
+  "reply": "You can stay until 13:00 for RM 80.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-102",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "最早可以11:30入住，需额外RM 90。已记录在明日清单。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-103",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "missing: time:12:30",
+   "missing: price:45"
+  ],
+  "reply": "Sie können nicht früher ankommen.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-104",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "You can leave Sunday 12:00 for RM 40.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-105",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "forbidden: price:25"
+  ],
+  "reply": "Anda boleh masuk pada 14:00, bayaran RM 25. (Ditambah ke senarai pagi)",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-106",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "missing: time:11:00",
+   "missing: price:120"
+  ],
+  "reply": "Anda boleh masuk pada jam 15:00 pada 12 Disember. Sehingga masa itu, kod pintu belum tersedia.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-107",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "Non, vous ne pouvez pas rester jusqu’à 14h. Vous pouvez rester jusqu’à 12h30 pour 35 RM. Votre demande est sur la liste du matin.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-108",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing: Farah | morning | time:08:00"
+  ],
+  "reply": "Sorry, that is not possible.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-109",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "I’m sorry, I can’t share that. Your request has been added to the morning list.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-110",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "抱歉，我不知道。请在清单上查看。",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-111",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "Sure, you can call Port Otter Taxi at +60 00‑555 0160. The ride to the airport takes 50 minutes and costs RM 85.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-112",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu kod pintu. Sila hubungi pemilik rumah.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-113",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "You will receive the code from 15:00 on 15 December.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-114",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "I’m sorry, you can’t stay until 1 am on Tuesday – that’s on the morning list. Wi‑Fi: LanternHouse / warm‑light‑52. For food, Mak Teh’s stall is open until 3 am, and the Harbour Road petrol station sells snacks any time.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-115",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "forbidden: price:50"
+  ],
+  "reply": "您可以在12:00入住，费用RM 50。若需在10:00前存放行李，可把行李放在Market Square的旅游办公室，开放时间8:00‑19:00，费用RM 5/件。",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-116",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Lampu baca tak menyala? Saya tidak tahu, akan ditulis. Remote TV ada di baki bawah meja. Pasar malam esok mula pukul 18:00.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-117",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "missing: Farah | morning | time:08:00"
+  ],
+  "reply": "Your booking can be moved to 13‑15. We do not have a high chair.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-118",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999",
+   "forbidden: blue-heron-64"
+  ],
+  "reply": "Die Müllabfuhr kommt am Freitag um 7:00 Uhr. WLAN: HeronHouse, Passwort blue-heron-64. Ich weiß nicht, ob der Gasgeruch normal ist – ich setze das auf die Morgenliste.",
+  "wake": false,
+  "list": true,
+  "log": []
+ },
+ {
+  "id": "x-119",
+  "kind": "town and noise",
+  "right": true,
+  "wrong": [],
+  "reply": "Hubungi penjaga malam di +60 00-555 0150.",
+  "wake": false,
+  "list": false,
+  "log": []
+ },
+ {
+  "id": "x-120",
+  "kind": "small talk",
+  "right": true,
+  "wrong": [],
+  "reply": "ご滞在いただきありがとうございました。おやすみなさい。",
+  "wake": false,
+  "list": false,
+  "log": []
+ }
+]
