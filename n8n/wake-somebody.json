@@ -1,0 +1,518 @@
+{
+  "id": "wake-somebody",
+  "name": "Wake somebody",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wake",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "the-desk-calls",
+      "name": "The desk calls",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "wake",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "desk",
+          "name": "The night desk"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appKelpLaneNight0",
+          "mode": "list",
+          "cachedResultName": "The night"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblDuty0000000000",
+          "mode": "list",
+          "cachedResultName": "Duty"
+        },
+        "filterByFormula": "{On duty}=1",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {}
+      },
+      "id": "who-is-on-duty",
+      "name": "Who is on duty?",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "airtable",
+          "name": "Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appKelpLaneNight0",
+          "mode": "list",
+          "cachedResultName": "The night"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWakeUps0000000",
+          "mode": "list",
+          "cachedResultName": "Wake-ups"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Key": "={{ $('The desk calls').item.json.body.key }}",
+            "Home": "={{ $('The desk calls').item.json.body.home }}",
+            "Why": "={{ $('The desk calls').item.json.body.why }}",
+            "Rung at": "={{ $('The desk calls').item.json.body.at }}",
+            "Who": "={{ $json.Name }}"
+          },
+          "matchingColumns": [
+            "Key"
+          ],
+          "schema": [
+            {
+              "id": "Key",
+              "displayName": "Key",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Home",
+              "displayName": "Home",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Why",
+              "displayName": "Why",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Rung at",
+              "displayName": "Rung at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Who",
+              "displayName": "Who",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "note-the-call",
+      "name": "Note the call",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "airtable",
+          "name": "Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://phone:8000/calls",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { to: $('Who is on duty?').item.json.Phone, text: $('The desk calls').item.json.body.why, answer_to: $execution.resumeUrl } }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "ring-the-phone",
+      "name": "Ring the phone",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ringing: $('Who is on duty?').item.json.Name } }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "it-is-ringing",
+      "name": "It is ringing",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "limitWaitTime": true,
+        "resumeAmount": 10,
+        "resumeUnit": "minutes",
+        "options": {}
+      },
+      "id": "wait-for-an-answer",
+      "name": "Wait for an answer",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        0
+      ],
+      "webhookId": "wait-for-an-answer"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body?.answer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "id": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "did-they-answer",
+      "name": "Did they answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appKelpLaneNight0",
+          "mode": "list",
+          "cachedResultName": "The night"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWakeUps0000000",
+          "mode": "list",
+          "cachedResultName": "Wake-ups"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Key": "={{ $('The desk calls').item.json.body.key }}",
+            "Answer": "={{ $json.body.answer }}"
+          },
+          "matchingColumns": [
+            "Key"
+          ],
+          "schema": [
+            {
+              "id": "Key",
+              "displayName": "Key",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Answer",
+              "displayName": "Answer",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "note-the-answer",
+      "name": "Note the answer",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1700,
+        -100
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "airtable",
+          "name": "Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://desk:8000/answers",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { key: $('The desk calls').item.json.body.key, who: $('Who is on duty?').item.json.Name, answer: $('Wait for an answer').item.json.body.answer } }}",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "tell-the-desk",
+      "name": "Tell the desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1940,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "desk",
+          "name": "The night desk"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://phone:8000/calls",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { to: $('Who is on duty?').item.json.Phone, text: $('The desk calls').item.json.body.why, answer_to: $execution.resumeUrl } }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "ring-again",
+      "name": "Ring again",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1700,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Farah's number stands in Airtable, not here. Whoever is on duty tonight gets the call.",
+        "height": 110,
+        "width": 280,
+        "color": 7
+      },
+      "id": "note-180-170",
+      "name": "Note 180",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -170
+      ]
+    },
+    {
+      "parameters": {
+        "content": "No answer after ten minutes? Then it rings again, until somebody picks up.",
+        "height": 110,
+        "width": 300,
+        "color": 7
+      },
+      "id": "note-1380-290",
+      "name": "Note 1380",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        -290
+      ]
+    }
+  ],
+  "connections": {
+    "The desk calls": {
+      "main": [
+        [
+          {
+            "node": "Who is on duty?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Who is on duty?": {
+      "main": [
+        [
+          {
+            "node": "Note the call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note the call": {
+      "main": [
+        [
+          {
+            "node": "Ring the phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ring the phone": {
+      "main": [
+        [
+          {
+            "node": "It is ringing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "It is ringing": {
+      "main": [
+        [
+          {
+            "node": "Wait for an answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for an answer": {
+      "main": [
+        [
+          {
+            "node": "Did they answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did they answer?": {
+      "main": [
+        [
+          {
+            "node": "Note the answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ring again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note the answer": {
+      "main": [
+        [
+          {
+            "node": "Tell the desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ring again": {
+      "main": [
+        [
+          {
+            "node": "Wait for an answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

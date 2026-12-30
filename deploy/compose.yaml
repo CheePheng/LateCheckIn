@@ -1,0 +1,90 @@
+# The whole night desk on one computer. On GitHub, every push starts it and lets it work through the exam.
+#
+#   bash deploy/start.sh
+
+name: late-checkin
+
+x-desk: &desk
+  image: late-checkin
+  build: {context: .., dockerfile: deploy/Dockerfile}
+  environment: &desk-settings
+    REDIS_URL: redis://redis:6379/0
+    MILVUS_URI: http://milvus:19530
+    HOSTAWAY_CLIENT_ID: "10450"
+    HOSTAWAY_CLIENT_SECRET: standin-secret
+    LOCKS_URL: http://phone:8000
+    ERRANDS_URL: http://n8n:5678/webhook
+    DESK_KEY: ${DESK_KEY:-only-for-tests}
+    MODEL: ${MODEL:-recorded}
+    MODEL_URL: ${MODEL_URL:-}
+    # The stand-ins' certificates are signed by an authority that only this setup knows.
+    SSL_CERT_FILE: /certificates/ca.crt
+  volumes: ["./certificates:/certificates:ro"]
+  restart: always
+
+services:
+  desk:
+    <<: *desk
+    command: uvicorn nightdesk.web:app --host 0.0.0.0 --port 8000 --no-access-log
+    depends_on: {redis: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"], interval: 2s, retries: 30}
+
+  worker:
+    <<: *desk
+    command: python -m nightdesk.worker
+    deploy: {replicas: 3}
+    depends_on: {redis: {condition: service_healthy}, milvus: {condition: service_healthy}}
+
+  redis:
+    image: redis:8.8@sha256:31a130963a44952ac344ca5e260334c491e5d69a8f93e38cd1654a2b300be0e1
+    command: redis-server --appendonly yes --save ""
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 1s, retries: 30}
+
+  milvus:
+    image: milvusdb/milvus:v3.0.7
+    command: milvus run standalone
+    security_opt: ["seccomp:unconfined"]
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+      DEPLOY_MODE: STANDALONE
+    volumes: ["./milvus-etcd.yaml:/milvus/configs/embedEtcd.yaml:ro", "./milvus-user.yaml:/milvus/configs/user.yaml:ro"]
+    healthcheck: {test: ["CMD", "curl", "-sf", "http://localhost:9091/healthz"], interval: 3s, start_period: 90s, retries: 30}
+
+  n8n:
+    image: n8nio/n8n:3.7.8@sha256:17c429f174cac6406a9a6167323bbe1e27716df09cab6e170cfba20384d2ebce
+    environment:
+      WEBHOOK_URL: https://hooks.kelp-lane.example/
+      N8N_PROXY_HOPS: "1"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-only-for-tests}
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Asia/Kuala_Lumpur
+      NODE_EXTRA_CA_CERTS: /certificates/ca.crt
+    volumes: ["./certificates:/certificates:ro", "../n8n:/workflows:ro", "./n8n-start.sh:/n8n-start.sh:ro"]
+    entrypoint: ["/bin/sh", "/n8n-start.sh"]
+    ports: ["127.0.0.1:5678:5678"]
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5678/healthz/readiness"], interval: 2s, start_period: 60s, retries: 60}
+
+  nginx:
+    image: nginx:stable@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro", "./certificates:/etc/nginx/certificates:ro"]
+    depends_on: {n8n: {condition: service_started}, standins: {condition: service_started}}
+    networks: {default: {aliases: [hooks.kelp-lane.example, api.hostaway.com, api.airtable.com]}}
+
+  standins:
+    <<: *desk
+    command: uvicorn standins.server:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment:
+      HOSTAWAY_WEBHOOK: https://hooks.kelp-lane.example/webhook/hostaway
+      HOSTAWAY_LOGIN: hostaway
+      HOSTAWAY_PASSWORD: standin-password
+      # A minute on GitHub is expensive: the pauses before Hostaway's second, third and fourth try are shorter here.
+      HOSTAWAY_PAUSES: ${HOSTAWAY_PAUSES:-5,20,60}
+      FARAH_PICKS_UP_AFTER: "2"
+      SSL_CERT_FILE: /certificates/ca.crt
+    ports: ["127.0.0.1:8001:8000"]
+    networks: {default: {aliases: [phone]}}

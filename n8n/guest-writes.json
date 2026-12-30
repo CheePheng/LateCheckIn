@@ -1,0 +1,202 @@
+{
+  "id": "guest-writes",
+  "name": "Guest writes",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hostaway",
+        "authentication": "basicAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "hostaway-calls",
+      "name": "Hostaway calls",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "hostaway",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hostaway",
+          "name": "Hostaway calls us"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "message.received",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "message.received"
+            },
+            {
+              "leftValue": "={{ $json.body.data?.isIncoming }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "id": "1"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a-guest-wrote",
+      "name": "A guest wrote?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://desk:8000/messages' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { event: $json.body.event, message: $json.body.objectId, conversation: $json.body.data.conversationId } }}",
+        "options": {
+          "timeout": 10000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "pass-it-to-the-desk",
+      "name": "Pass it to the desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "desk",
+          "name": "The night desk"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { passed_on: true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "passed-on",
+      "name": "Passed on",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        740,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { passed_on: false } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "nothing-to-do",
+      "name": "Nothing to do",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        500,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Hostaway reports every event, so this keeps only what guests write.\n\nIf the desk doesn't answer, this fails, Hostaway hears about it and tries again a minute later.",
+        "height": 150,
+        "width": 460,
+        "color": 7
+      },
+      "id": "note--20-290",
+      "name": "Note -20",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -290
+      ]
+    }
+  ],
+  "connections": {
+    "Hostaway calls": {
+      "main": [
+        [
+          {
+            "node": "A guest wrote?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A guest wrote?": {
+      "main": [
+        [
+          {
+            "node": "Pass it to the desk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nothing to do",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass it to the desk": {
+      "main": [
+        [
+          {
+            "node": "Passed on",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

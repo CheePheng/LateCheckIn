@@ -1,0 +1,206 @@
+{
+  "id": "morning-list",
+  "name": "Morning list",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-list",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "the-desk-calls",
+      "name": "The desk calls",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "morning-list",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "desk",
+          "name": "The night desk"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appKelpLaneNight0",
+          "mode": "list",
+          "cachedResultName": "The night"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMorningList000",
+          "mode": "list",
+          "cachedResultName": "Morning list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Key": "={{ $json.body.key }}",
+            "Home": "={{ $json.body.home }}",
+            "Guest": "={{ $json.body.guest }}",
+            "About": "={{ $json.body.about }}",
+            "Written at": "={{ $json.body.at }}",
+            "Conversation": "={{ $json.body.conversation }}"
+          },
+          "matchingColumns": [
+            "Key"
+          ],
+          "schema": [
+            {
+              "id": "Key",
+              "displayName": "Key",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Home",
+              "displayName": "Home",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Guest",
+              "displayName": "Guest",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "About",
+              "displayName": "About",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Written at",
+              "displayName": "Written at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Conversation",
+              "displayName": "Conversation",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "write-it-down",
+      "name": "Write it down",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "airtable",
+          "name": "Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { written_down: true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "written-down",
+      "name": "Written down",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "The same key never makes a second line, even if the desk calls twice.",
+        "height": 110,
+        "width": 300,
+        "color": 7
+      },
+      "id": "note-180-170",
+      "name": "Note 180",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -170
+      ]
+    }
+  ],
+  "connections": {
+    "The desk calls": {
+      "main": [
+        [
+          {
+            "node": "Write it down",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write it down": {
+      "main": [
+        [
+          {
+            "node": "Written down",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
