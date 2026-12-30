@@ -1,0 +1,72 @@
+# In danger every second counts, and nothing may go wrong. So no AI writes these answers at night. They stand here, one for every language.
+# {farah} is the last line of each answer.
+farah:
+  en: "Farah, who is on duty, is being woken right now and will write to you here."
+  ms: "Farah yang bertugas sedang dikejutkan sekarang dan akan menulis kepada anda di sini."
+  zh: "我们正在叫醒值班的 Farah，很快会在这里回复您。"
+  de: "Farah hat Bereitschaft, wird gerade geweckt und schreibt Ihnen hier."
+  es: "Estamos despertando a Farah, que está de guardia y les escribirá aquí."
+  fr: "Nous réveillons Farah, qui est de garde et vous écrira ici."
+  ja: "今、当番の Farah を起こしています。すぐにここへご連絡します。"
+  ko: "지금 당직자 Farah를 깨우고 있습니다. 곧 여기로 연락드리겠습니다."
+
+smell of gas:
+  en: "Please leave the home right now, all of you. Touch no switches and light nothing. Leave the door open and call 999 from outside. {farah}"
+  ms: "Sila keluar dari rumah sekarang juga, semua orang. Jangan sentuh sebarang suis dan jangan nyalakan api. Biarkan pintu terbuka dan hubungi 999 dari luar. {farah}"
+  zh: "请所有人马上离开房子。不要碰任何开关，也不要点火。让门开着，到外面后拨打 999。{farah}"
+  de: "Bitte verlassen Sie alle sofort das Haus. Fassen Sie keinen Schalter an und zünden Sie nichts an. Lassen Sie die Tür offen und rufen Sie draußen die 999 an. {farah}"
+  es: "Por favor, salgan todos de la casa ahora mismo. No toquen ningún interruptor ni enciendan nada. Dejen la puerta abierta y llamen al 999 desde fuera. {farah}"
+  fr: "Sortez tous de la maison tout de suite. Ne touchez à aucun interrupteur et n'allumez rien. Laissez la porte ouverte et appelez le 999 de l'extérieur. {farah}"
+  ja: "今すぐ全員で家の外に出てください。スイッチには触らず、火も使わないでください。ドアは開けたままにして、外から 999 に電話してください。{farah}"
+  ko: "지금 바로 모두 집 밖으로 나가 주세요. 스위치를 만지지 말고 불도 켜지 마세요. 문은 열어 두고 밖에서 999로 전화하세요. {farah}"
+
+fire or smoke:
+  en: "Get out right now, all of you, and close the door behind you. Don't go back in for anything. Call 999 from outside. {farah}"
+  ms: "Keluar sekarang juga, semua orang, dan tutup pintu di belakang anda. Jangan masuk semula untuk apa-apa pun. Hubungi 999 dari luar. {farah}"
+  zh: "请所有人马上出去，随手关上门。不要再回去拿任何东西。到外面后拨打 999。{farah}"
+  de: "Gehen Sie bitte alle sofort hinaus und schließen Sie die Tür hinter sich. Gehen Sie nicht zurück, um etwas zu holen. Rufen Sie draußen die 999 an. {farah}"
+  es: "Salgan todos ahora mismo y cierren la puerta al salir. No vuelvan a entrar por nada. Llamen al 999 desde fuera. {farah}"
+  fr: "Sortez tous tout de suite et fermez la porte derrière vous. Ne retournez rien chercher. Appelez le 999 de l'extérieur. {farah}"
+  ja: "今すぐ全員で外に出て、ドアを閉めてください。物を取りに戻らないでください。外から 999 に電話してください。{farah}"
+  ko: "지금 바로 모두 밖으로 나가고 문을 닫으세요. 물건을 가지러 다시 들어가지 마세요. 밖에서 999로 전화하세요. {farah}"
+
+somebody is hurt or suddenly very ill:
+  en: "Please call 999 right now, the ambulance comes day and night. Stay with the person and do what they tell you on the phone. {farah}"
+  ms: "Sila hubungi 999 sekarang juga, ambulans datang siang dan malam. Jangan tinggalkan pesakit dan ikut arahan di telefon. {farah}"
+  zh: "请马上拨打 999，救护车日夜都有。请陪在病人身边，按照电话里的指示去做。{farah}"
+  de: "Bitte rufen Sie sofort die 999 an, der Rettungswagen kommt Tag und Nacht. Bleiben Sie bei der Person und tun Sie, was man Ihnen am Telefon sagt. {farah}"
+  es: "Por favor, llamen al 999 ahora mismo, la ambulancia viene de día y de noche. Quédense con la persona y hagan lo que les digan por teléfono. {farah}"
+  fr: "Appelez le 999 tout de suite, l'ambulance vient jour et nuit. Restez avec la personne et suivez les consignes au téléphone. {farah}"
+  ja: "今すぐ 999 に電話してください。救急車は昼も夜も来ます。その方のそばを離れず、電話の指示に従ってください。{farah}"
+  ko: "지금 바로 999로 전화하세요. 구급차는 밤낮으로 옵니다. 환자 곁을 떠나지 말고 전화 안내를 따라 주세요. {farah}"
+
+somebody is breaking in:
+  en: "Please call 999 right now. Stay in a room that you can lock, keep quiet, and don't go near them. {farah}"
+  ms: "Sila hubungi 999 sekarang juga. Tunggu di dalam bilik yang boleh dikunci, jangan buat bising, dan jangan dekati orang itu. {farah}"
+  zh: "请马上拨打 999。待在可以上锁的房间里，保持安静，不要靠近那个人。{farah}"
+  de: "Bitte rufen Sie sofort die 999 an. Bleiben Sie in einem Zimmer, das Sie abschließen können, seien Sie leise und gehen Sie nicht zu der Person. {farah}"
+  es: "Por favor, llamen al 999 ahora mismo. Quédense en una habitación que puedan cerrar con llave, no hagan ruido y no se acerquen a esa persona. {farah}"
+  fr: "Appelez le 999 tout de suite. Restez dans une pièce qui ferme à clé, ne faites pas de bruit et n'approchez pas cette personne. {farah}"
+  ja: "今すぐ 999 に電話してください。鍵のかかる部屋で静かに待ち、その人には近づかないでください。{farah}"
+  ko: "지금 바로 999로 전화하세요. 문을 잠글 수 있는 방에서 조용히 기다리고, 그 사람에게 다가가지 마세요. {farah}"
+
+water near electricity:
+  en: "Please touch no switches, lamps or sockets, and stay away from the water. Take everybody out of the home and call 999. {farah}"
+  ms: "Jangan sentuh suis, lampu atau soket, dan jauhkan diri dari air itu. Bawa semua orang keluar dari rumah dan hubungi 999. {farah}"
+  zh: "请不要碰任何开关、灯或插座，离水远一点。请带所有人离开房子，然后拨打 999。{farah}"
+  de: "Bitte fassen Sie keine Schalter, Lampen oder Steckdosen an und bleiben Sie weg vom Wasser. Gehen Sie alle aus dem Haus und rufen Sie die 999 an. {farah}"
+  es: "Por favor, no toquen interruptores, lámparas ni enchufes, y aléjense del agua. Salgan todos de la casa y llamen al 999. {farah}"
+  fr: "Ne touchez à aucun interrupteur, à aucune lampe ni prise, et restez loin de l'eau. Sortez tous de la maison et appelez le 999. {farah}"
+  ja: "スイッチ、照明、コンセントには触らず、水から離れてください。全員で家の外に出て、999 に電話してください。{farah}"
+  ko: "스위치, 전등, 콘센트를 만지지 말고 물에서 떨어지세요. 모두 집 밖으로 나가서 999로 전화하세요. {farah}"
+
+# If the AI itself is down, nobody has understood the message. Then a person has to read it.
+the AI is silent:
+  en: "Your message has arrived. If anybody is in danger, please call 999 right now. {farah}"
+  ms: "Mesej anda telah diterima. Jika ada sesiapa dalam bahaya, sila hubungi 999 sekarang juga. {farah}"
+  zh: "您的消息已收到。如果有人遇到危险，请马上拨打 999。{farah}"
+  de: "Ihre Nachricht ist angekommen. Wenn jemand in Gefahr ist, rufen Sie bitte sofort die 999 an. {farah}"
+  es: "Hemos recibido su mensaje. Si alguien está en peligro, llamen al 999 ahora mismo. {farah}"
+  fr: "Votre message est bien arrivé. Si quelqu'un est en danger, appelez le 999 tout de suite. {farah}"
+  ja: "メッセージを受け取りました。危険な状況にある方がいれば、今すぐ 999 に電話してください。{farah}"
+  ko: "메시지를 받았습니다. 위험에 처한 분이 있으면 지금 바로 999로 전화하세요. {farah}"

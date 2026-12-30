@@ -14,10 +14,10 @@ dependencies = [
 
 [project.optional-dependencies]
 # What only the server needs. In the browser a few lines take the place of each of them.
-server = ["uvicorn", "pymilvus", "fastembed", "langgraph-checkpoint-redis"]
+server = ["uvicorn", "pymilvus", "fastembed"]
 
 [dependency-groups]
-dev = ["pytest", "pytest-asyncio", "fakeredis==2.42.1", "ruff", "mypy", "types-pyyaml", "milvus-lite"]
+dev = ["pytest", "pytest-asyncio", "fakeredis[lua]==2.42.1", "ruff", "mypy", "types-pyyaml", "milvus-lite"]
 
 [build-system]
 requires = ["hatchling"]
@@ -43,3 +43,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 python_version = "3.14"
 strict = true
 packages = ["nightdesk", "standins", "exam"]
+
+[[tool.mypy.overrides]]
+module = ["pymilvus.*", "fastembed.*", "fakeredis.*"]
+ignore_missing_imports = true

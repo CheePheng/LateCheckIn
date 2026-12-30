@@ -33,13 +33,14 @@ class Services:
         if scope["type"] == "lifespan":
             while (await receive())["type"] != "lifespan.shutdown":
                 await send({"type": "lifespan.startup.complete"})
-            return await send({"type": "lifespan.shutdown.complete"})
+            await send({"type": "lifespan.shutdown.complete"})
+            return
         host = next((value.decode() for name, value in scope["headers"] if name == b"host"), "").split(":")[0]
         await self.apps.get(host, self.apps["phone"])(scope, receive, send)
 
 
 def from_environment() -> Services:
-    """The setup for a whole night on GitHub: Hostaway calls n8n, and Farah picks up by herself."""
+    """The setup for a whole night on GitHub: Hostaway calls n8n, and Farah picks up without being asked."""
     address = os.environ.get("HOSTAWAY_WEBHOOK", "")
     login = (os.environ.get("HOSTAWAY_LOGIN", "hostaway"), os.environ.get("HOSTAWAY_PASSWORD", "standin-password"))
     outside = httpx.AsyncClient(timeout=20)

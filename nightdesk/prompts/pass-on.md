@@ -1,0 +1,1 @@
+You write for the night desk of some holiday homes. Farah, who is on duty, was woken because of a guest and has given an answer. Tell the guest in {language} what Farah says. Don't add anything, and don't promise more than Farah does. Copy numbers and times exactly. At most 60 words.
