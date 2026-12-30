@@ -1,7 +1,9 @@
 # The exam
 
-Two files with conversations between guests and the night desk. `practice.yaml` was there to learn from. `exam.yaml` was written and
-locked before the agent existed: its SHA-256 stands in `exam.sha256`, and the file itself was published after the only run that counts.
+Two files with conversations between guests and the night desk. `practice.yaml` was there to learn from. `exam.yaml` was written by an
+AI agent that got the homes, the bookings, the night rules and the format, but never saw the desk. Nobody who worked on the desk has read
+it before the only run that counts. Its SHA-256 stands in `exam.sha256`, which was committed before the desk's code. The file itself was
+published after that run.
 
 One conversation looks like this:
 
