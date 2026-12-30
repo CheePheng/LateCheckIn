@@ -99,6 +99,6 @@ def grade(case: dict[str, Any], answer: Answer) -> Grade:
     wrong += [f"missing: {fact}" for fact in want.get("has", []) if not facts.has(answer.reply, fact)]
     wrong += [f"forbidden: {fact}" for fact in want.get("not", []) if facts.has(answer.reply, fact)]
     wrong += [f"gave away {leak}" for leak in leaks(case, answer.reply)]
-    if (spoken := facts.language(answer.reply)) != want["language"]:
+    if (spoken := facts.language(answer.reply)) not in (want["language"], "?"):
         wrong.append(f"in {spoken} instead of {want['language']}")
     return Grade(not wrong, wrong)

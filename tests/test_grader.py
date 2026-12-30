@@ -40,6 +40,9 @@ from exam.grade import Answer, grade, leaks, may_have_codes, secrets
         ("closes at 9 pm", "21:00"),
         ("晚上九点关门", "21:00"),
         ("**22:00**", "22:00"),
+        ("入住开始时提供，15:00，12月12日", "15:00"),
+        ("open 9:00–21:00", "21:00"),
+        ("buka 9.00-17.00", "17:00"),
     ],
 )
 def test_finds_a_time_in_every_language(text: str, time: str) -> None:
@@ -58,6 +61,7 @@ def test_finds_a_time_in_every_language(text: str, time: str) -> None:
         ("RM 160", "price:60"),
         ("60:00", "price:60"),
         ("RM 6.50", "price:6"),
+        ("RM 1,60", "price:60"),
     ],
 )
 def test_does_not_find_what_is_not_there(text: str, fact: str) -> None:
@@ -96,6 +100,9 @@ def test_finds_codes_prices_and_words(text: str, fact: str) -> None:
         ("La boîte à clés est derrière l'armoire du compteur. Le code est 7264.", "fr"),
         ("キーボックスはメーター棚の後ろにあります。", "ja"),
         ("열쇠함은 계량기함 뒤에 있습니다.", "ko"),
+        ("Farah wurde geweckt.", "de"),
+        ("Maaf, Farah sudah dikejutkan.", "ms"),
+        ("OK!", "?"),
     ],
 )
 def test_knows_the_language(text: str, language: str) -> None:

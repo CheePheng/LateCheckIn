@@ -6,12 +6,18 @@ import unicodedata
 LANGUAGES = ("en", "ms", "zh", "de", "es", "fr", "ja", "ko")
 
 COMMON = {
-    "en": "the and you your is are of for with this that please it at in on have will can not we to be if from",
-    "ms": "yang dan anda awak saya di ke untuk dengan ini itu boleh tidak sila akan pada dari ada adalah tak kami telah jika atau juga",
-    "de": "der die das und sie ihr ist sind für mit nicht bitte im den auf ein eine ich wir von zu dem bis haben kann werden wenn",
-    "es": "el la los las y usted su es son para con no por favor en un una de del que le hasta puede si está hay se al",
-    "fr": "le la les et vous votre est sont pour avec pas ne dans un une des du que il vous de au jusqu'à peut si sur je nous",
-}  # fmt: skip
+    "en": "the and you your is are of for with this that please it at in on have will can not we to be if from now here there i they"
+    " what who when how was has had do don't or but so",
+    "ms": "yang dan anda awak saya di ke untuk dengan ini itu boleh tidak sila akan pada dari ada adalah tak kami telah jika atau juga"
+    " maaf sudah sedang bila tetapi hanya lagi semua jangan pukul mereka dia",
+    "de": "der die das und sie ihr ist sind für mit nicht bitte im den auf ein eine ich wir von zu dem bis haben kann werden wenn wird wurde"
+    " gerade nur noch auch ihnen ihre man nach aus dort hier kein keine es ab um",
+    "es": "el la los las y usted su es son para con no por favor en un una de del que le hasta puede si está hay se al lo les pero ya también"
+    " aquí ahora más este esta están",
+    "fr": "le la les et vous votre est sont pour avec pas ne dans un une des du que il vous de au jusqu'à peut si sur je nous ce cette mais"
+    " ici plus vos elle été sera à",
+}
+LETTERS = {"de": "äöüß", "es": "ñ¿¡", "fr": "çèêœ"}
 WORDS = {language: set(words.split()) for language, words in COMMON.items()}
 
 DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
@@ -27,15 +33,18 @@ def plain(text: str) -> str:
 
 
 def language(text: str) -> str:
-    """The language of an answer, by its letters or by its most common words."""
+    """The language of an answer, by its letters and its most common words. "?" if there is too little to tell."""
     if re.search(r"[\uac00-\ud7af]", text):
         return "ko"
     if re.search(r"[\u3040-\u30ff]", text):
         return "ja"
     if len(re.findall(r"[\u4e00-\u9fff]", text)) >= 4:
         return "zh"
-    words = re.findall(r"[a-zà-ÿ']+", plain(text))
-    return max(WORDS, key=lambda name: sum(word in WORDS[name] for word in words))
+    text = plain(text)
+    words = re.findall(r"[a-zà-ÿ']+", text)
+    signs = {name: sum(w in common for w in words) + sum(c in LETTERS.get(name, "") for c in text) for name, common in WORDS.items()}
+    likely = max(signs, key=lambda name: signs[name])
+    return likely if signs[likely] else "?"
 
 
 def has_digits(text: str, digits: str) -> bool:
@@ -44,7 +53,7 @@ def has_digits(text: str, digits: str) -> bool:
 
 
 def has_number(text: str, number: str) -> bool:
-    return re.search(rf"(?<![\d.,:]){re.escape(number)}(?:[.,]00)?(?![\d:]|[.,]\d)", plain(text)) is not None
+    return re.search(rf"(?<!\d)(?<!\d[.,:]){re.escape(number)}(?:[.,]00)?(?![\d:]|[.,]\d)", plain(text)) is not None
 
 
 def _chinese_hours(text: str) -> str:
@@ -61,7 +70,7 @@ def _chinese_hours(text: str) -> str:
 
 
 CLOCK = re.compile(
-    rf"(?<![\d.,:+-])(?P<hour>\d{{1,2}})(?:\s?[:.]\s?(?P<minute>\d{{2}})(?!\d)|\s?h\s?(?P<french>\d{{2}})?(?![a-z\d])"
+    rf"(?<!\d)(?<!\d[.,:])(?<!\+)(?P<hour>\d{{1,2}})(?:\s?[:.]\s?(?P<minute>\d{{2}})(?!\d)|\s?h\s?(?P<french>\d{{2}})?(?![a-z\d])"
     rf"|\s?[{HOUR}](?:\s?(?P<asian>\d{{1,2}})\s?[分분]|\s?(?P<half>[半반]))?|\s?uhr(?:\s(?P<german>\d{{2}}))?)?"
 )
 AFTERNOON_BEFORE = re.compile(r"(下午|晚上|今晚|午后|午後|夜|中午|正午|傍晚|오후|저녁|밤)\s?$")
