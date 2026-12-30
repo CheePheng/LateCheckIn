@@ -47,6 +47,10 @@ class Milvus:
     def _note(row: dict[str, Any]) -> Note:
         return Note(row["note"], row["listing"], row["about"], row["text"], row["secret"])
 
+    async def headings(self, listing: int | None) -> list[str]:
+        rows = await asyncio.to_thread(self.client.query, NOTES, HERE, ["about"], filter_params=self._here(listing))
+        return sorted({row["about"] for row in rows})
+
     async def heading(self, listing: int | None, about: str, secrets: bool) -> Note | None:
         rows: Iterable[dict[str, Any]] = await asyncio.to_thread(
             self.client.query, NOTES, f"{HERE} and about == {{about}}", FIELDS, filter_params=self._here(listing) | {"about": about}

@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from nightdesk.memory import RedisMemory
 from nightdesk.settings import redis
-from nightdesk.worker import JOBS
+from nightdesk.worker import JOBS, TAKEN_OVER
 
 
 class GuestWrote(BaseModel):
@@ -68,5 +68,7 @@ async def journal(conversation: int, message: int, request: Request) -> list[dic
 
 
 @app.get("/health")
-async def health(request: Request) -> dict[str, bool]:
-    return {"well": bool(await request.app.state.redis.ping())}
+async def health(request: Request) -> dict[str, int]:
+    """How many guests are waiting, and how often a worker had to finish what another one had begun."""
+    redis = request.app.state.redis
+    return {"waiting": await redis.xlen(JOBS), "taken_over": int(await redis.get(TAKEN_OVER) or 0)}

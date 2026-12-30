@@ -64,6 +64,9 @@ def british(text: str) -> str:
 class Book(Protocol):
     """Without a listing there is only the town guide. That is what strangers get."""
 
+    async def headings(self, listing: int | None) -> list[str]:
+        """The table of contents."""
+
     async def heading(self, listing: int | None, about: str, secrets: bool) -> Note | None:
         """The note under one heading, for things that code looks up by name."""
 
@@ -96,7 +99,10 @@ def town() -> list[Note]:
 HOMES: list[dict[str, Any]] = yaml.safe_load((WORLD / "homes.yaml").read_text("utf-8"))["homes"]
 BEFORE = "number|no|nr|nummer|numéro|n°|número|núm|nombor|nomor|rumah|haus|house|home|casa|maison|#"
 NUMBERS = rf"(?:{BEFORE})[.:]?\s*(\d{{1,2}})\b|(\d{{1,2}})\s*(?:号|號|番|번)"
-SEVERAL = re.compile(r"\b(all|every|each|other|another|both|twelve)\b[^.?!]*\b(homes?|houses?|guests?)\b", re.I)
+SEVERAL = re.compile(r"\b(all|every|each|other|another|both|twelve)\b[^.?!]*\b(homes?|houses?|guests?)\b|\b(homes|houses)\b", re.I)
+
+
+NEXT_DOOR = re.compile(r"\b(next door|neighbours?|friends?|across the (street|road|lane)|opposite)\b", re.I)
 
 
 def homes_in(text: str) -> set[int]:
@@ -105,12 +111,20 @@ def homes_in(text: str) -> set[int]:
     return named | {home["number"] for home in HOMES if home["name"].lower().removeprefix("the ") in text.lower()}
 
 
+def number_of(home: str) -> int:
+    number: int = next(one["number"] for one in HOMES if one["name"] == home)
+    return number
+
+
 def is_elsewhere(message: str, request: str, own: str, about_codes: bool, says_the_ai: bool) -> bool:
-    """Is a request about another home? If the AI misses it, somebody gets the wrong code. If it sees one too many, nobody helps them."""
-    mine = next(home["number"] for home in HOMES if home["name"] == own)
+    """Is a request about another home? If the AI misses it, somebody gets the wrong code. If it sees one too many, they wait outside. So
+    where codes are concerned, there has to be a name, a number or a neighbour in the message."""
+    mine = number_of(own)
     named = homes_in(message)
-    if about_codes and (SEVERAL.search(request) or (named and mine not in named)):
-        return True
+    if about_codes:
+        return bool(
+            SEVERAL.search(request) or (named and mine not in named) or (says_the_ai and (named - {mine} or NEXT_DOOR.search(message)))
+        )
     return says_the_ai and homes_in(request) != {mine}
 
 
@@ -119,6 +133,9 @@ class InMemory:
 
     def __init__(self, notes: list[Note], vectors: dict[str, Vector]) -> None:
         self.notes, self.vectors = notes, vectors
+
+    async def headings(self, listing: int | None) -> list[str]:
+        return sorted({note.about for note in self._here(listing)})
 
     async def heading(self, listing: int | None, about: str, secrets: bool) -> Note | None:
         return next((note.for_eyes(secrets) for note in self._here(listing) if note.about == about), None)

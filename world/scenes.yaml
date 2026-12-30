@@ -84,7 +84,7 @@
   home: 2
   from: 5103
   dies: write
-  says: "Bonsoir ! Vous pouvez me redonner le mot de passe du Wi-Fi ? Les enfants ne tiennent plus."
+  says: "Bonsoir ! Vous pouvez me redonner le mot de passe du Wi-Fi ? Les enfants veulent regarder un film."
   watch: The computer dies while it writes. Another one goes on from the last saved step, and the guest gets one answer, not two.
 
 - id: silent-ai

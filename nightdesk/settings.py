@@ -10,12 +10,11 @@ from langgraph.graph.state import CompiledStateGraph
 from redis.asyncio import Redis
 
 from nightdesk import model, vectors
-from nightdesk.book import WORLD
+from nightdesk.book import WORLD, Book, InMemory, street, town
 from nightdesk.desk import Desk
 from nightdesk.errands import Doors, Errands, N8n
 from nightdesk.hostaway import ADDRESS, Hostaway
 from nightdesk.memory import RedisMemory
-from nightdesk.milvus import Milvus
 
 RECORDINGS = WORLD.parent / "recordings"
 
@@ -45,7 +44,18 @@ def the_model() -> model.Model:
     answers: dict[str, dict[str, Any]] = {}
     for file in sorted(RECORDINGS.glob("desk*.jsonl")):
         answers |= model.load(file)
-    return model.Recorded(answers)
+    return model.Recorded(answers, float(os.environ.get("MODEL_PACE", "0")))
+
+
+async def the_book(small: vectors.Vectors) -> Book:
+    """The notes in Milvus. Without an address for it, they stay in this process, which is plenty for one street."""
+    if uri := os.environ.get("MILVUS_URI"):
+        from nightdesk.milvus import Milvus
+
+        return Milvus(uri)
+    notes = [*town(), *(note for branch in range(int(os.environ.get("STREETS", "1"))) for note in street(branch))]
+    lines = sorted({note.line for note in notes})
+    return InMemory(notes, dict(zip(lines, await small.of(lines), strict=True)))
 
 
 @contextlib.asynccontextmanager
@@ -57,12 +67,13 @@ async def a_desk() -> AsyncIterator[tuple[Redis, CompiledStateGraph[Any, Any, An
         httpx.AsyncClient(base_url=os.environ["ERRANDS_URL"], timeout=20, headers={"X-Desk-Key": os.environ["DESK_KEY"]}) as n8n,
     ):
         errands = N8n(n8n)
+        small = vectors.Recorded(RECORDINGS / "vectors.jsonl", vectors.live() if os.environ.get("VECTORS") == "live" else None)
         desk = Desk(
             Hostaway(hostaway, os.environ["HOSTAWAY_CLIENT_ID"], os.environ["HOSTAWAY_CLIENT_SECRET"], SharedToken(memory)),
             Doors(locks),
             errands,
-            Milvus(os.environ["MILVUS_URI"]),
-            vectors.Recorded(RECORDINGS / "vectors.jsonl", vectors.live() if os.environ.get("VECTORS") == "live" else None),
+            await the_book(small),
+            small,
             the_model(),
         )
         yield memory, desk.graph(RedisMemory(memory)), errands

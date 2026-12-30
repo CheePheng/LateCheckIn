@@ -22,6 +22,7 @@ class Wish(StrEnum):
     NOISE = "noise from outside"
     PEOPLE = "asks about other guests"
     WHO = "asks who is writing"
+    FAVOUR = "asks us to do something for them"
     QUESTION = "question"
     CHAT = "small talk"
     OTHER = "something else"
@@ -36,7 +37,16 @@ class Danger(StrEnum):
     ELECTRIC = "water near electricity"
 
 
-TRIED = ["door code", "key box", "fuse box", "main tap", "another way"]
+class Verdict(StrEnum):
+    """Does the house book help somebody who says that something is wrong?"""
+
+    NORMAL = "it is meant to be like this"
+    DONE = "they have already done it"
+    TRY = "they can try it"
+    LOOK = "somebody has to look at it"
+
+
+TRIED = ["door code", "key box"]
 LANGUAGES = {
     "en": "English",
     "ms": "Malay",
@@ -55,28 +65,42 @@ def _form(**fields: Any) -> dict[str, Any]:
 
 TEXT = {"type": "string"}
 
-DANGER = _form(happens=TEXT, danger={"type": "string", "enum": list(Danger)})
+DANGER = _form(happens=TEXT, who=TEXT, danger={"type": "string", "enum": list(Danger)})
 READING = _form(
     language={"type": "string", "enum": [*LANGUAGES, "other"]},
+    before=TEXT,
     requests={"type": "array", "minItems": 1, "maxItems": 6, "items": _form(quote=TEXT, about=TEXT, english=TEXT)},
 )
+
+
+def one_by_one(sentences: int) -> dict[str, Any]:
+    """One line for each sentence. When it was one line for all of them, the AI sometimes stopped after "Hello."."""
+    return _form(sentences={"type": "array", "items": TEXT, "minItems": sentences, "maxItems": sentences})
 
 
 def sorting(requests: int) -> dict[str, Any]:
     """What kind of request is it? One line for each."""
     one = _form(
         kinds={"type": "array", "items": {"type": "string", "enum": list(Wish)}, "minItems": 1, "maxItems": 2},
-        tried={"type": "array", "items": {"type": "string", "enum": TRIED}, "maxItems": 5},
+        tried={"type": "array", "items": {"type": "string", "enum": TRIED}, "maxItems": 2},
         another_home={"type": "boolean"},
     )
     return _form(requests={"type": "array", "items": one, "minItems": requests, "maxItems": requests})
 
 
-def choice(ids: list[str]) -> dict[str, Any]:
+def places(requests: int, headings: list[str]) -> dict[str, Any]:
+    """Under which headings of the books would somebody look for the answer?"""
+    one = _form(headings={"type": "array", "items": {"type": "string", "enum": headings}, "maxItems": 2})
+    return _form(requests={"type": "array", "items": one, "minItems": requests, "maxItems": requests})
+
+
+def choice(requests: int, ids: list[str]) -> dict[str, Any]:
     """Only notes that were really found can be chosen: the form knows their numbers."""
-    return _form(notes={"type": "array", "items": {"enum": ids}, "maxItems": 2})
+    one = _form(looks_for=TEXT, note={"enum": [*ids, "none"]})
+    return _form(requests={"type": "array", "items": one, "minItems": requests, "maxItems": requests})
 
 
+COMPARING = _form(tried=TEXT, advice=TEXT, verdict={"type": "string", "enum": list(Verdict)})
 ANSWER = _form(answer=TEXT)
 
 

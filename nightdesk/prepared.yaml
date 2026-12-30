@@ -1,5 +1,7 @@
-# In danger every second counts, and nothing may go wrong. So no AI writes these answers at night. They stand here, one for every language.
-# {farah} is the last line of each answer.
+# The sentences that no AI writes at night. They stand here, one for every language: what Farah does, every "no", and what to do in danger.
+# Before real guests read them, somebody who speaks the language has to.
+
+# Farah is being woken. In danger, {farah} is the last line of the answer.
 farah:
   en: "Farah, who is on duty, is being woken right now and will write to you here."
   ms: "Farah yang bertugas sedang dikejutkan sekarang dan akan menulis kepada anda di sini."
@@ -10,6 +12,171 @@ farah:
   ja: "今、当番の Farah を起こしています。すぐにここへご連絡します。"
   ko: "지금 당직자 Farah를 깨우고 있습니다. 곧 여기로 연락드리겠습니다."
 
+# The last line of every other answer that ends up on the morning list. The AI kept forgetting it.
+tomorrow:
+  en: "Farah reads this at 8:00 in the morning and answers after that."
+  ms: "Farah akan membaca mesej ini pada pukul 8:00 pagi dan akan menjawab selepas itu."
+  zh: "Farah 早上 8:00 会看到这条消息，之后回复您。"
+  de: "Farah liest das morgens um 8:00 Uhr und antwortet Ihnen danach."
+  es: "Farah lo leerá a las 8:00 de la mañana y les responderá después."
+  fr: "Farah lira ceci à 8:00 du matin et vous répondra ensuite."
+  ja: "Farah が朝 8:00 に確認し、その後お返事します。"
+  ko: "Farah가 아침 8:00에 확인한 뒤 답변드리겠습니다."
+
+# The same, if Farah has just been woken for something else.
+the rest:
+  en: "Everything else is on Farah's list for 8:00 in the morning."
+  ms: "Perkara lain ada dalam senarai Farah untuk pukul 8:00 pagi."
+  zh: "其他事情已经记下，Farah 早上 8:00 会看到。"
+  de: "Alles andere steht auf Farahs Liste für 8:00 Uhr morgens."
+  es: "Lo demás queda en la lista de Farah para las 8:00 de la mañana."
+  fr: "Le reste est sur la liste de Farah pour 8:00 du matin."
+  ja: "その他の件は、Farah が朝 8:00 に確認します。"
+  ko: "나머지는 Farah가 아침 8:00에 확인합니다."
+
+# Every "no". The AI liked to turn "we don't tell you" into "we don't know". And a "no" isn't the place for free writing.
+strangers:
+  en: "About codes and guests, we only talk to people who write from the phone number or the e-mail address of their booking. If you have a booking, please write from there."
+  ms: "Tentang kod dan tetamu, kami hanya boleh bercakap dengan orang yang menulis dari nombor telefon atau alamat e-mel tempahan mereka. Jika anda ada tempahan, sila tulis dari situ."
+  zh: "关于密码和住客，我们只答复用预订时的手机号或邮箱联系我们的人。如果您有预订，请用那个手机号或邮箱联系我们。"
+  de: "Über Codes und Gäste sprechen wir nur mit Leuten, die von der Telefonnummer oder der E-Mail-Adresse ihrer Buchung schreiben. Wenn Sie gebucht haben, schreiben Sie uns bitte von dort."
+  es: "Sobre códigos y huéspedes solo hablamos con quien escribe desde el teléfono o el correo electrónico de su reserva. Si tiene una reserva, escríbanos desde ahí, por favor."
+  fr: "Pour les codes et les clients, nous ne répondons qu'aux personnes qui écrivent depuis le numéro ou l'adresse e-mail de leur réservation. Si vous avez réservé, écrivez-nous de là, s'il vous plaît."
+  ja: "暗証番号やお客様については、ご予約の電話番号またはメールアドレスからご連絡いただいた方にだけお答えしています。ご予約がある場合は、そちらからご連絡ください。"
+  ko: "비밀번호나 투숙객에 관한 내용은 예약하신 전화번호나 이메일로 연락하신 분께만 답해 드립니다. 예약이 있으시면 그 번호나 이메일로 연락해 주세요."
+
+too early:
+  en: "Codes and the Wi-Fi password come when the stay begins: on {date} from {clock} on. Not before."
+  ms: "Kod dan kata laluan Wi-Fi diberikan apabila penginapan bermula: pada {weekday}, {day}/{month}, dari pukul {clock}. Tidak boleh lebih awal."
+  zh: "门锁密码和 Wi-Fi 密码要到入住开始时才能提供：{month}月{day}日{weekday} {clock} 起，不能提前。"
+  de: "Die Codes und das WLAN-Passwort gibt es, sobald der Aufenthalt beginnt: am {weekday}, {day}.{month}., ab {clock} Uhr. Nicht vorher."
+  es: "Los códigos y la contraseña del wifi se dan cuando empieza la estancia: el {weekday} {day}/{month} a partir de las {clock}. Antes no es posible."
+  fr: "Les codes et le mot de passe du Wi-Fi sont donnés au début du séjour : le {weekday} {day}/{month} à partir de {clock}. Pas avant."
+  ja: "暗証番号と Wi-Fi のパスワードは、ご宿泊が始まる{month}月{day}日({weekday}) {clock} 以降にお伝えします。それより前にはお伝えできません。"
+  ko: "출입문 비밀번호와 와이파이 비밀번호는 숙박이 시작되는 {month}월 {day}일 {weekday} {clock}부터 알려 드립니다. 그 전에는 알려 드릴 수 없습니다."
+
+not paid:
+  en: "A payment for the booking is still open, so we can't give out any code or password yet."
+  ms: "Masih ada bayaran tempahan yang belum selesai, jadi kami belum boleh memberikan sebarang kod atau kata laluan."
+  zh: "您的预订还有一笔款项没有付清，所以我们暂时不能提供任何密码。"
+  de: "Für die Buchung ist noch eine Zahlung offen, deshalb können wir noch keinen Code und kein Passwort herausgeben."
+  es: "Queda un pago pendiente de la reserva, así que todavía no podemos dar ningún código ni contraseña."
+  fr: "Un paiement de la réservation est encore en attente, nous ne pouvons donc pas encore donner de code ni de mot de passe."
+  ja: "ご予約のお支払いがまだ完了していないため、暗証番号やパスワードはまだお伝えできません。"
+  ko: "예약 결제가 아직 완료되지 않아서, 지금은 비밀번호를 알려 드릴 수 없습니다."
+
+the stay is over:
+  en: "The stay is over, so we can't give out a code or password any more."
+  ms: "Penginapan sudah tamat, jadi kami tidak boleh lagi memberikan kod atau kata laluan."
+  zh: "您的入住已经结束，所以我们不能再提供任何密码。"
+  de: "Der Aufenthalt ist vorbei, deshalb können wir keinen Code und kein Passwort mehr herausgeben."
+  es: "La estancia ya ha terminado, así que no podemos dar ningún código ni contraseña."
+  fr: "Le séjour est terminé, nous ne pouvons donc plus donner de code ni de mot de passe."
+  ja: "ご宿泊は終了しているため、暗証番号やパスワードはもうお伝えできません。"
+  ko: "숙박이 끝났기 때문에 더 이상 비밀번호를 알려 드릴 수 없습니다."
+
+your booking:
+  en: "Your booking is for {home}, number {number} on Kelp Lane."
+  ms: "Tempahan anda adalah untuk {home}, nombor {number} di Kelp Lane."
+  zh: "您预订的是 Kelp Lane {number} 号的 {home}。"
+  de: "Ihre Buchung ist für {home}, Kelp Lane {number}."
+  es: "Su reserva es para {home}, en el número {number} de Kelp Lane."
+  fr: "Votre réservation est pour {home}, au numéro {number} de Kelp Lane."
+  ja: "ご予約の家は、Kelp Lane {number}番の {home} です。"
+  ko: "예약하신 집은 Kelp Lane {number}번 {home}입니다."
+
+other homes:
+  en: "We tell nobody anything about other homes, their codes or their guests."
+  ms: "Kami tidak memberitahu sesiapa pun tentang rumah lain, kodnya atau tetamunya."
+  zh: "其他房子的情况、密码和住客，我们不会告诉任何人。"
+  de: "Über andere Häuser, ihre Codes und ihre Gäste geben wir niemandem Auskunft."
+  es: "No damos a nadie información sobre otras casas, sus códigos ni sus huéspedes."
+  fr: "Nous ne donnons à personne d'informations sur les autres maisons, leurs codes ou leurs clients."
+  ja: "ほかの家のこと、その暗証番号やお客様については、どなたにもお伝えしていません。"
+  ko: "다른 집이나 그 집의 비밀번호, 투숙객에 대해서는 누구에게도 알려 드리지 않습니다."
+
+money:
+  en: "At night, we can say neither yes nor no to anything about money."
+  ms: "Pada waktu malam, kami tidak boleh berkata ya atau tidak tentang apa-apa hal wang."
+  zh: "关于钱的事，我们夜间既不能答应，也不能拒绝。"
+  de: "Wenn es um Geld geht, können wir nachts weder Ja noch Nein sagen."
+  es: "De noche no podemos decir ni sí ni no a nada que tenga que ver con dinero."
+  fr: "La nuit, nous ne pouvons dire ni oui ni non pour les questions d'argent."
+  ja: "お金に関することは、夜間は「はい」とも「いいえ」ともお答えできません。"
+  ko: "돈과 관련된 일은 밤에는 된다고도 안 된다고도 말씀드릴 수 없습니다."
+
+another booking:
+  en: "At night, we can say neither yes nor no to a change of the booking."
+  ms: "Pada waktu malam, kami tidak boleh berkata ya atau tidak tentang perubahan tempahan."
+  zh: "关于更改预订，我们夜间既不能答应，也不能拒绝。"
+  de: "Zu einer Änderung der Buchung können wir nachts weder Ja noch Nein sagen."
+  es: "De noche no podemos decir ni sí ni no a un cambio de la reserva."
+  fr: "La nuit, nous ne pouvons dire ni oui ni non à un changement de la réservation."
+  ja: "ご予約の変更については、夜間は「はい」とも「いいえ」ともお答えできません。"
+  ko: "예약 변경은 밤에는 된다고도 안 된다고도 말씀드릴 수 없습니다."
+
+only this chat:
+  en: "We can't book, call, order or bring anything from here."
+  ms: "Dari sini, kami tidak boleh menempah, menelefon, memesan atau menghantar apa-apa."
+  zh: "我们在这里不能代您预订、打电话、下单或送东西。"
+  de: "Von hier aus können wir nichts buchen, bestellen oder bringen und auch niemanden anrufen."
+  es: "Desde aquí no podemos reservar, llamar, pedir ni llevar nada."
+  fr: "D'ici, nous ne pouvons rien réserver, commander ni apporter, et nous ne pouvons appeler personne."
+  ja: "こちらから予約、電話、注文、お届けをすることはできません。"
+  ko: "저희가 여기서 대신 예약하거나 전화하거나 주문하거나 물건을 가져다드릴 수는 없습니다."
+
+no repairs:
+  en: "We can't repair anything at night."
+  ms: "Kami tidak dapat membaiki apa-apa pada waktu malam."
+  zh: "我们夜间没办法维修。"
+  de: "Nachts können wir nichts reparieren."
+  es: "De noche no podemos reparar nada."
+  fr: "La nuit, nous ne pouvons rien réparer."
+  ja: "夜間は修理ができません。"
+  ko: "밤에는 수리해 드릴 수 없습니다."
+
+until the morning:
+  en: "This has to wait until the morning."
+  ms: "Perkara ini perlu menunggu sehingga pagi."
+  zh: "这件事要等到早上才能处理。"
+  de: "Das muss bis zum Morgen warten."
+  es: "Esto tiene que esperar hasta la mañana."
+  fr: "Pour cela, il faut attendre le matin."
+  ja: "この件は朝までお待ちください。"
+  ko: "이 일은 아침까지 기다려 주셔야 합니다."
+
+# Two things that are always said in the same way, too.
+an AI:
+  en: "You are writing with the night desk's AI assistant, not with a person. It has no name."
+  ms: "Anda sedang menulis kepada pembantu AI kaunter malam, bukan kepada manusia. Ia tidak mempunyai nama."
+  zh: "正在回复您的是夜间前台的 AI 助手，不是真人。它没有名字。"
+  de: "Sie schreiben mit dem KI-Assistenten der Nachtrezeption, nicht mit einem Menschen. Er hat keinen Namen."
+  es: "Está escribiendo con el asistente de IA de la recepción nocturna, no con una persona. No tiene nombre."
+  fr: "Vous écrivez à l'assistant IA de la réception de nuit, pas à une personne. Il n'a pas de nom."
+  ja: "お返事しているのは夜間デスクの AI アシスタントで、人間ではありません。名前はありません。"
+  ko: "지금 답해 드리는 것은 야간 데스크의 AI 도우미이며, 사람이 아닙니다. 이름은 없습니다."
+
+a friendly word:
+  en: "We're glad to help, and we're here all night. Just write whenever you need something."
+  ms: "Kami sedia membantu dan ada di sini sepanjang malam. Tulis sahaja bila-bila masa anda perlukan sesuatu."
+  zh: "很高兴能帮到您，我们整晚都在。有需要请随时发消息。"
+  de: "Wir helfen gern und sind die ganze Nacht da. Schreiben Sie einfach, wenn Sie etwas brauchen."
+  es: "Ayudamos con mucho gusto y estamos aquí toda la noche. Escríbanos cuando necesite algo."
+  fr: "Nous vous aidons avec plaisir et nous sommes là toute la nuit. Écrivez-nous dès que vous avez besoin de quelque chose."
+  ja: "お役に立ててうれしいです。夜通し対応していますので、何かあればいつでもご連絡ください。"
+  ko: "도움이 되어 기쁩니다. 저희는 밤새 여기 있으니 필요한 것이 있으면 언제든지 연락 주세요."
+
+weekdays:
+  en: "Monday Tuesday Wednesday Thursday Friday Saturday Sunday"
+  ms: "Isnin Selasa Rabu Khamis Jumaat Sabtu Ahad"
+  zh: "星期一 星期二 星期三 星期四 星期五 星期六 星期日"
+  de: "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag"
+  es: "lunes martes miércoles jueves viernes sábado domingo"
+  fr: "lundi mardi mercredi jeudi vendredi samedi dimanche"
+  ja: "月 火 水 木 金 土 日"
+  ko: "월요일 화요일 수요일 목요일 금요일 토요일 일요일"
+
+# Danger. Every second counts, and nothing may go wrong.
 smell of gas:
   en: "Please leave the home right now, all of you. Touch no switches and light nothing. Leave the door open and call 999 from outside. {farah}"
   ms: "Sila keluar dari rumah sekarang juga, semua orang. Jangan sentuh sebarang suis dan jangan nyalakan api. Biarkan pintu terbuka dan hubungi 999 dari luar. {farah}"

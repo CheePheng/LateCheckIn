@@ -21,7 +21,7 @@ from redis.exceptions import LockError, ResponseError
 
 from nightdesk.errands import Errands
 
-JOBS, WORKERS, ANSWERED, FAILED = "desk:jobs", "workers", "desk:answered", "desk:failed"
+JOBS, WORKERS, ANSWERED, FAILED, TAKEN_OVER = "desk:jobs", "workers", "desk:answered", "desk:failed", "desk:taken-over"
 Job = tuple[bytes, dict[bytes, bytes]]
 log = logging.getLogger("nightdesk")
 
@@ -57,6 +57,7 @@ class Worker:
         """First what a dead worker has left behind, and then something new."""
         _, left, *_ = await self.redis.xautoclaim(JOBS, WORKERS, self.name, int(self.silent_for * 1000), "0-0", count=1)
         if left:
+            await self.redis.incr(TAKEN_OVER)
             return left[0]  # type: ignore[no-any-return]
         new: Any = await self.redis.xreadgroup(WORKERS, self.name, {JOBS: ">"}, count=1, block=int(self.silent_for * 50))
         return new[0][1][0] if new else None

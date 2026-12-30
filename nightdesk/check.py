@@ -40,6 +40,17 @@ def spoken(text: str) -> str:
     return first if counts[first] >= max(2, 2 * counts[second] + 1) else ""
 
 
+def is_english(text: str) -> bool:
+    """Even "per night I guess? so 70 for us" is English enough, and needs no translation."""
+    signs = _signs(text)
+    return spoken(text) in ("en", "") and signs["en"] > max(count for language, count in signs.items() if language != "en")
+
+
+def sentences(text: str) -> list[str]:
+    """Takes a message apart. "Nr. 9" is no end of a sentence."""
+    return [part for part in re.split(r"(?<=[。！？])\s*|(?<=[.!?])\s+(?!\d)|\s*\n\s*", text.strip()) if part]
+
+
 def _signs(text: str) -> dict[str, int]:
     words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower())
     return {language: sum(word in common.split() for word in words) for language, common in COMMON.items()}
@@ -85,16 +96,18 @@ def known(text: str) -> set[str]:
     return numbers(text) | {AS_DIGITS[word] for word in re.findall(r"[a-z]+", text.lower()) if word in AS_DIGITS} | {"1"}
 
 
-def problems(answer: str, plan: dict[str, Any], language: str, also_known: str) -> list[str]:
-    """What is wrong with this answer, in words that help the AI to write a better one."""
+def problems(answer: str, plan: dict[str, Any], language: str, also_known: str, last_try: bool = False) -> list[str]:
+    """What is wrong with this answer, in words that help the AI to write a better one. In the end, a square with a Korean name is better
+    than an answer in English. A code with a wrong number never is."""
     found = []
     facts = " ".join(" ".join([point["asks"], *point["tell"]]) for point in plan["points"])
     if made_up := numbers(answer) - known(facts) - known(also_known):
         found.append(f"Nobody has told you these numbers, so leave them out: {', '.join(sorted(made_up))}. Never convert a time.")
-    if missing := [must for point in plan["points"] for must in point["must"] if not _holds(answer, must)]:
+    missing = [must for point in plan["points"] for must in point["must"] if not _holds(answer, must)]
+    if missing and not (last_try and not numbers(" ".join(missing))):
         found.append(f"You forgot this. Copy it exactly: {', '.join(missing)}.")
-    if (plan["wake"] or plan["morning"]) and "farah" not in answer.lower():
-        found.append("Say what Farah does. Write the name in Latin letters: Farah.")
+    if "farah" in answer.lower():
+        found.append("Leave Farah out. What Farah does is added below your lines.")
     if not is_in(answer, language):
         found.append(f"It isn't in {LANGUAGES[language]}. Translate everything.")
     if len(answer) > HOW_LONG[language] if language in HOW_LONG else len(answer.split()) > 130:

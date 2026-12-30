@@ -17,7 +17,7 @@ class Phone:
 
     answer: Callable[[str, dict[str, Any]], Awaitable[None]] | None = None
     picks_up_after: float | None = None
-    says: str = "I'm up. I'll be with them in ten minutes."
+    says: str = "I'm on my way. I'll be with you in 10 minutes."
     calls: list[dict[str, Any]] = field(default_factory=list)
     waiting: set[asyncio.Task[None]] = field(default_factory=set)
 

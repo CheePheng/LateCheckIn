@@ -18,9 +18,9 @@ from typing import Any
 import yaml
 from langgraph.types import Command
 
-from nightdesk.desk import PREPARED
 from nightdesk.model import Live, Model, Recorded, Recorder, Silent, load
 from nightdesk.pocket import Pocket
+from nightdesk.ready import in_english
 from nightdesk.vectors import Recorded as RecordedVectors
 from nightdesk.vectors import live as small_model
 
@@ -91,17 +91,12 @@ class Show:
             for changes in event.values() if mode == "updates" else []:
                 if not isinstance(changes, dict):
                     continue
+                if changes.get("english") and "log" in changes:
+                    tell(json.dumps({"asked": changes["english"]}, ensure_ascii=False))
                 if plan := changes.get("plan"):
-                    tell(json.dumps({"english": _in_english(plan)}, ensure_ascii=False))
+                    tell(json.dumps({"answer": in_english(plan)}, ensure_ascii=False))
                 for line in changes.get("log", []):
                     tell(json.dumps({"log": line}, ensure_ascii=False))
-
-
-def _in_english(plan: dict[str, Any]) -> str:
-    """What the answer has to say, for everybody who can't read the guest's language."""
-    if plan["danger"]:
-        return PREPARED[plan["danger"]]["en"].format(farah=PREPARED["farah"]["en"])
-    return " ".join(sentence for point in plan["points"] for sentence in point["tell"])
 
 
 async def play_all(model: Model, vectors: RecordedVectors) -> list[dict[str, Any]]:
@@ -120,7 +115,7 @@ async def play_all(model: Model, vectors: RecordedVectors) -> list[dict[str, Any
                 ended = await show.farah_says(farah, tell)
             notebook, replies = show.desk.notebook, show.desk.replies(show.conversation, show.message)
             results.append(
-                {"id": scene["id"], "ended": ended, "replies": replies, "log": log}
+                {"id": scene["id"], "farah": farah, "ended": ended, "replies": replies, "log": log}
                 | {"wake": [call["why"] for call in notebook.calls.values()], "list": [x["about"] for x in notebook.morning.values()]}
             )
     return results

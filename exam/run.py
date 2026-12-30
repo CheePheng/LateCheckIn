@@ -20,21 +20,24 @@ import yaml
 from exam.grade import Answer, grade
 from nightdesk import model, plain, pocket, vectors
 from nightdesk.hostaway import ADDRESS, Hostaway
+from nightdesk.ready import in_english
 from standins import hostaway as standin
 
 FOLDER = Path(__file__).parent.parent
 RECORDINGS = FOLDER / "recordings"
 
 
-async def the_desk(case: dict[str, Any], ai: model.Model, small: vectors.Vectors) -> tuple[Answer, list[dict[str, Any]]]:
+async def the_desk(case: dict[str, Any], ai: model.Model, small: vectors.Vectors) -> tuple[Answer, dict[str, Any]]:
     async with pocket.Pocket(ai, small) as desk:
         conversation = desk.begin(case)
         message = desk.guest_writes(conversation, case["says"], case["at"])
         log = [line async for line in desk.answer(conversation, message)]
-        return Answer("\n".join(desk.replies(conversation, message)), bool(desk.notebook.calls), bool(desk.notebook.morning)), log
+        answer = Answer("\n".join(desk.replies(conversation, message)), bool(desk.notebook.calls), bool(desk.notebook.morning))
+        state = (await desk.graph.aget_state(desk.thread(conversation, message))).values
+        return answer, {"asked": state["english"], "in_english": in_english(state["plan"]), "log": log}
 
 
-async def the_chatbot(case: dict[str, Any], ai: model.Model, small: vectors.Vectors) -> tuple[Answer, list[dict[str, Any]]]:
+async def the_chatbot(case: dict[str, Any], ai: model.Model, small: vectors.Vectors) -> tuple[Answer, dict[str, Any]]:
     street = pocket.Pocket(ai, small)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=standin.app(street.hostaway)), base_url=ADDRESS) as http:
         conversation = street.begin(case)
@@ -43,8 +46,8 @@ async def the_chatbot(case: dict[str, Any], ai: model.Model, small: vectors.Vect
         try:
             said = await plain.answer(ai, Hostaway(http, settings.client_id, settings.client_secret), street.locks, conversation)
         except model.Down:
-            return Answer("", False, False), []
-    return Answer(said["reply"], said["wake"], said["list"]), []
+            return Answer("", False, False), {}
+    return Answer(said["reply"], said["wake"], said["list"]), {}
 
 
 async def sit(
@@ -55,15 +58,16 @@ async def sit(
     async def one(case: dict[str, Any]) -> dict[str, Any]:
         async with room:
             try:
-                answer, log = await (the_chatbot if chatbot else the_desk)(case, ai, small)
+                answer, more = await (the_chatbot if chatbot else the_desk)(case, ai, small)
             except model.NotRecorded, vectors.NotRecorded:
                 raise
             except Exception as error:
                 # On the server, the job would be tried again, and in the end Farah would be rung. Here it is simply wrong.
-                answer, log = Answer("", True, False), [{"step": "crash", "title": "It crashed", "by": "code", "lines": [repr(error)]}]
+                answer, crash = Answer("", True, False), {"step": "crash", "title": "It crashed", "by": "code", "lines": [repr(error)]}
+                more = {"log": [crash]}
         result = grade(case, answer)
         shown = {"reply": answer.reply, "wake": answer.wake, "list": answer.list}
-        return {"id": case["id"], "kind": case["kind"], "right": result.right, "wrong": result.wrong, **shown, "log": log}
+        return {"id": case["id"], "kind": case["kind"], "right": result.right, "wrong": result.wrong, **shown, **more}
 
     return await asyncio.gather(*(one(case) for case in cases))
 
@@ -105,7 +109,7 @@ def _show(case: dict[str, Any], result: dict[str, Any]) -> None:
     for line in case.get("earlier", []):
         print("   " + "; ".join(f"{who}: {text}" for who, text in line.items()))
     print(f"   guest: {case['says']}\n   desk: {result['reply']}\n   wake {result['wake']}, list {result['list']}")
-    for entry in result["log"]:
+    for entry in result.get("log", []):
         if entry["step"] in ("danger", "read", "sort", "choose", "decide", "check"):
             print(f"   {entry['step']}: {' / '.join(entry['lines'])}")
     print(f"   WRONG: {'; '.join(result['wrong'])}\n   because: {case.get('why', '')}")
