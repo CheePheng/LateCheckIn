@@ -72,6 +72,8 @@ flowchart LR
   [`check.py`](nightdesk/check.py)
 - **Hostaway sends a message twice.** The second one is thrown away, and Farah's phone doesn't ring twice either.
 - **Hostaway says "error".** Perhaps the answer has gone out all the same. So the desk looks first, and only then sends it again.
+- **n8n starts again.** For some seconds it answers "not found", and after that Hostaway never tries again. So Nginx lets nobody through
+  until n8n is ready, and says "later" instead. [`nginx.conf`](deploy/nginx.conf)
 - **Nobody is on duty, or Airtable is down.** Then the owner's phone rings. A call only counts once a phone rings, and if nobody picks up
   within ten minutes, it rings again. [`wake-somebody.json`](n8n/wake-somebody.json)
 - **Airtable has enough.** After the sixth request in a second it closes for half a minute. So the workers take turns, and a call to Farah

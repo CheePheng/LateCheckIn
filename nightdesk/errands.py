@@ -16,6 +16,10 @@ class Errands(Protocol):
         """Rings whoever is on duty, and comes back only when a phone rings. The answer reaches the desk later."""
 
 
+# What n8n says when an errand is done. "200" proves nothing: it says that, too, when a workflow ends early, and while it is starting.
+DONE = {"morning-list": "written_down", "wake": "ringing"}
+
+
 class N8n:
     def __init__(
         self, http: httpx.AsyncClient, my_turn: Callable[[str], Awaitable[None]], sleep: Callable[[float], Awaitable[None]] = asyncio.sleep
@@ -34,8 +38,7 @@ class N8n:
             await self.my_turn(errand)
             with contextlib.suppress(httpx.TransportError):
                 answer = await self.http.post(errand, json=content)
-                # When a workflow ends early, n8n says "200", too. So a call only counts if it says who is ringing.
-                if answer.is_success and (errand != "wake" or "ringing" in answer.text):
+                if answer.is_success and DONE[errand] in answer.text:
                     return
             await self.sleep(pause)
         raise ConnectionError(f"n8n didn't do it: {errand}")

@@ -403,12 +403,13 @@ async def test_a_message_that_takes_down_every_worker_ends_up_with_a_person(offi
     assert [call["why"] for call in office.desk.notebook.calls.values()] == ["The desk can't answer a guest. Please look into Hostaway."]
 
 
-async def test_a_call_only_counts_if_a_phone_rings() -> None:
-    """n8n also says "200" when its workflow ends too early, for example because nobody is on duty."""
-    answers = [httpx.Response(200), httpx.ConnectError("n8n starts again"), httpx.Response(202, json={"ringing": "the owner"})]
+async def test_an_errand_only_counts_if_it_is_done() -> None:
+    """n8n also says "200" when its workflow ends too early, for example because nobody is on duty. And while it is starting."""
+    starting = httpx.Response(200, text="n8n is starting up. Please wait")
+    answers = [httpx.Response(200), httpx.ConnectError("n8n starts again"), starting, httpx.Response(202, json={"ringing": "the owner"})]
 
     async def n8n(_: httpx.Request) -> httpx.Response:
-        if isinstance(answer := answers.pop(0) if answers else httpx.Response(200), Exception):
+        if isinstance(answer := answers.pop(0) if answers else starting, Exception):
             raise answer
         return answer
 
@@ -420,7 +421,11 @@ async def test_a_call_only_counts_if_a_phone_rings() -> None:
         assert not answers
         with pytest.raises(ConnectionError):
             await errands.wake({"key": "1-2"})
+        answers += [starting, httpx.Response(200, json={"written_down": True})]
         await errands.write_down({"key": "1-2-1"})
+        assert not answers
+        with pytest.raises(ConnectionError):
+            await errands.write_down({"key": "1-2-1"})
 
 
 async def test_workers_take_turns_with_their_errands() -> None:
@@ -429,7 +434,7 @@ async def test_workers_take_turns_with_their_errands() -> None:
 
     async def n8n(request: httpx.Request) -> httpx.Response:
         calls.append((request.url.path.strip("/"), clock()))
-        return httpx.Response(500 if len(calls) < 4 else 200, json={"ringing": "Farah"})
+        return httpx.Response(500 if len(calls) < 4 else 200, json={"ringing": "Farah", "written_down": True})
 
     async def no_time(_: float) -> None: ...
 

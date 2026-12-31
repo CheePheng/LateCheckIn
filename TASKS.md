@@ -23,6 +23,9 @@ What works, what was decided and why, and what is next. Newest decisions first.
   close. The chatbot had the same fault, and got the same repair.
 - **Two quick looks, and a slow one if they don't agree.** One look at everything with more time to think wasn't better, only slower.
 - **Notes are named by their headings, not by numbers.** The model mixed up 12-01 and T-12.
+- **Nobody gets through before n8n is ready** (`deploy/nginx.conf`). While n8n starts, it says "200" to every message for a moment, and then
+  "404" for some seconds. Hostaway takes both as final, so a guest who writes in those seconds would never be heard. Now Nginx asks n8n
+  first, and the desk only believes that an errand is done if n8n says so (`nightdesk/errands.py`).
 - **A step is saved in one go, or not at all.** What a step had found out was saved one thing after the other. In a rehearsal of the night, a
   worker died in the middle of that. A third of a step counted as a whole one, nothing came after it, and one of 120 guests never got an
   answer. Every test had passed, because they all killed the desk between two steps. Now one cuts the wire to Redis before every single

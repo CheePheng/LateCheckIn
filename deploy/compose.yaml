@@ -70,7 +70,21 @@ services:
     volumes: ["./certificates:/certificates:ro", "../n8n:/workflows:ro", "./n8n-start.sh:/n8n-start.sh:ro"]
     entrypoint: ["/bin/sh", "/n8n-start.sh"]
     ports: ["127.0.0.1:5678:5678"]
-    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5678/healthz/readiness"], interval: 2s, start_period: 60s, retries: 60}
+    # n8n says that it is ready some moments before its workflows are. So this knocks at all three of them, without the password.
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          const knock = (name) => fetch("http://127.0.0.1:5678/webhook/" + name, { method: "POST" });
+          Promise.all(["hostaway", "wake", "morning-list"].map(knock)).then(
+            (all) => process.exit(all.every((one) => one.status === 401 || one.status === 403) ? 0 : 1),
+            () => process.exit(1),
+          );
+      interval: 3s
+      start_period: 90s
+      retries: 30
 
   nginx:
     image: nginx:stable@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652
