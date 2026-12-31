@@ -1,8 +1,8 @@
 """A whole night through the real setup, while somebody keeps pulling the plug.
 
 All 120 guests of the last exam write within two minutes. Each conversation has its own copy of the street, so that they don't get in each
-other's way. Meanwhile one worker after another is killed, and n8n is started again once. In the end every guest has to have exactly one
-answer, the same one as in the exam, and the phone must have rung exactly for those who needed it.
+other's way. Meanwhile the workers are killed at random, one every ten seconds or so, and n8n is started again once. In the end every guest
+has to have exactly one answer, the same one as in the exam, and the phone must have rung exactly for those who needed it.
 
     python -m tests.night artifacts/night.json                              after deploy/start.sh
     python -m tests.night --record http://127.0.0.1:8080                    asks the real AI how it passes on what Farah says
@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import contextlib
 import json
+import random
 import sys
 import time
 from collections import Counter
@@ -104,7 +105,6 @@ class Night:
     standins: str = "http://127.0.0.1:8001"
     desk: str = "http://127.0.0.1:8000"
     guests_write_for: float = 120
-    kill_every: float = 7
     longest: float = 660
     killed: list[float] = field(default_factory=list)
     n8n_restarted: float = 0
@@ -158,14 +158,16 @@ class Night:
         return int(answer.raise_for_status().json()["result"]["id"])
 
     async def _pull_plugs(self) -> None:
-        """One worker after the other dies in the middle of its work, and comes back some seconds later."""
-        workers = await self.plugs.workers()
-        for turn in range(10_000):
-            await asyncio.sleep(self.kill_every)
-            worker = workers[turn % len(workers)]
+        """A worker dies in the middle of its work, and comes back some seconds later. Nobody knows when, or which one. When they took
+        turns, no worker ever lived long enough for a step of sixteen seconds: whoever took it over was always one of the next to die."""
+        workers, dice = await self.plugs.workers(), random.Random(12)
+        while True:
+            await asyncio.sleep(dice.uniform(2, 12))
+            number = dice.randrange(len(workers))
+            worker = workers[number]
             await self.plugs.kill(worker)
             self.killed.append(self.now())
-            print(f"{self.now():6.1f} s  worker {turn % len(workers) + 1} is dead", flush=True)
+            print(f"{self.now():6.1f} s  worker {number + 1} is dead", flush=True)
             await asyncio.sleep(3)
             await self.plugs.start(worker)
             if not self.n8n_restarted and self.now() > self.guests_write_for / 2:

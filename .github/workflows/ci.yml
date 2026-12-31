@@ -1,0 +1,163 @@
+name: Late Check-in
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# On main, one run waits for the other. So the newest version is always the last one to go online.
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    shell: bash scripts/step.sh {0} # also shows everybody why a step has failed
+
+jobs:
+  tests:
+    name: Tests, and the exam once more
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - &code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &python
+        name: Python and its packages
+        run: |
+          pipx install uv==0.11.16
+          uv sync --locked --all-extras
+      - name: Code style and types
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy
+      - run: uv run pytest -q
+        env:
+          SMALL_MODEL: "1" # also compares the recorded vectors with the real embedding model
+      - name: The exams are the ones whose fingerprints were committed before
+        run: cd exam && sha256sum --check exam.sha256 exam-2.sha256 exam-3.sha256
+      - name: The desk and the chatbot sit the last exam again, with the recorded answers of the AI
+        run: |
+          uv run python -m exam.run exam/exam-3.yaml --same-as exam/results/exam-3-desk.json
+          uv run python -m exam.run exam/exam-3.yaml --plain --same-as exam/results/exam-3-plain.json
+
+  page:
+    name: Build the page, and visit it
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *code
+      - *python
+      - run: npm ci --prefix page
+      - name: Pack the desk for the browser
+        run: uv run python page/scripts/pack.py
+      - name: The browser's Python gives the same answers as a server
+        run: cd page && node scripts/trace.mjs public/python/desk.zip
+      - name: The page shows what the desk does today
+        run: uv run python page/scripts/export.py --check
+      - run: npm run check --prefix page
+      - run: npm run build --prefix page
+      - name: Visit it, on a big screen and on a phone
+        run: |
+          mkdir -p artifacts/stage
+          ln -s ../../page/dist "artifacts/stage/${GITHUB_REPOSITORY#*/}"
+          python3 -m http.server 8000 --directory artifacts/stage > /dev/null 2>&1 &
+          node page/scripts/visit.mjs "http://127.0.0.1:8000/${GITHUB_REPOSITORY#*/}/" artifacts/pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: page
+          path: page/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures
+          path: artifacts/pictures
+          if-no-files-found: ignore
+
+  night:
+    name: A whole night, while somebody keeps pulling the plug
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *code
+      - *python
+      - name: Open the night desk, with 120 copies of the street
+        run: bash deploy/start.sh 120
+        env:
+          MODEL_PACE: "1" # an answer of the AI takes as long as it once took, or ten seconds, so there is something to interrupt
+      - run: uv run python -m tests.night artifacts/night.json
+      - name: How much memory it takes
+        run: docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: night
+          path: artifacts/night.json
+      - name: What the programs said
+        if: failure()
+        run: |
+          mkdir -p artifacts
+          docker compose --file deploy/compose.yaml ps --all
+          docker compose --file deploy/compose.yaml logs --no-color > artifacts/logs.txt
+          tail -n 40 artifacts/logs.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: logs
+          path: artifacts/logs.txt
+          if-no-files-found: ignore
+
+  weaknesses:
+    name: Look for weaknesses in the code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - *code
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: python, javascript-typescript, actions
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+
+  online:
+    name: Put the page online, and visit it there
+    needs: [tests, page, night, weaknesses]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - *code
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: page
+          path: artifacts/site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: night
+          path: artifacts
+      - name: What happened in this night belongs on the page, too
+        run: jq --arg run "$GITHUB_RUN_ID" --arg date "$(date -u +%F)" '{$run, $date, guests, exactly_right, workers_killed, n8n_restarted, taken_over, told_twice, failed_sends, calls_needed, calls_rung, homes, seconds}' artifacts/night.json > artifacts/site/night.json
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: artifacts/site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Visit the live page
+        run: |
+          npm ci --prefix page
+          node page/scripts/visit.mjs "$PAGE"
+        env:
+          PAGE: ${{ steps.deploy.outputs.page_url }}
