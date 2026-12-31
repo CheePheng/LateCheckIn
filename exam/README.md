@@ -1,14 +1,49 @@
 # The exam
 
-Two files with conversations between guests and the night desk. `practice.yaml` was there to learn from. `exam.yaml` was written by an
-AI agent that got the homes, the bookings, the night rules and the format, but never saw the desk. Nobody who worked on the desk has read
-it before the only run that counts. Its SHA-256 stands in `exam.sha256`, which was committed before the desk's code. The file itself was
-published after that run.
+Conversations between guests and the night desk, and a program that marks what the desk does about them.
+
+| File | Conversations | What for | Night desk | Plain chatbot |
+|---|---|---|---|---|
+| `practice.yaml` | 60 | to learn from | | |
+| `exam.yaml` | 120 | the first exam | 91 | 78 |
+| `exam-2.yaml` | 120 | the second one, after the desk was rebuilt | 94 | 90 |
+| `exam-3.yaml` | 120 | the third and last one, after the desk was repaired | **104** | **89** |
+
+**Nobody who worked on the desk has read an exam before the run that counts.** Each one was written by an AI agent of its own, which got the
+homes, the bookings, the night rules, the format and a list of what had been used before, but was not allowed to look at the desk. The
+fingerprint of each file (`exam*.sha256`) was committed before the version of the desk that sat it. After the run, the file was committed, too,
+and the result was kept as it was. All of it is in `results/`, and in the history of this repo.
+
+**Why three?** Whoever repairs something after an exam has learned from it, and then the same exam is worth nothing any more. After its
+first repair, the desk got 115 of the first exam's 120 conversations right, but only 94 of the new ones.
+
+- The first exam showed that the AI had to understand too much at once. So its questions became smaller, and more of the rules became code.
+- The second one led to a fault that both the desk and the chatbot had: the AI has to fill in forms, and nobody had ever shown it one. It
+  was only stopped whenever it wrote something that didn't fit. Now the form stands under every question, for both of them.
+- The third one decides. After it, nothing in `nightdesk/` that changes answers may change without saying so on the page.
+
+**The chatbot is no straw man.** It gets the same model, the house book of the home, the town guide, the bookings of this home, the lock, the
+calendar and all sixteen night rules, and more time to think than the desk usually gives. It has everything but the code.
+
+**What the exams can't show.** An AI made up every conversation, and real guests will write things that it didn't think of. In other
+languages than English, code can only look for codes, phone numbers, times, prices and names. Nobody marks whether a sentence sounds right
+there. And only a few notes in the house books take the place of an older one, so the third exam asks about the same ones again, in other
+situations.
+
+**Play it back.** Every result can be repeated without a graphics card, because the AI's answers are recorded (`--plain` is the chatbot):
+
+```sh
+uv run python -m exam.run exam/exam-3.yaml --same-as exam/results/exam-3-desk.json
+uv run python -m exam.run exam/exam-3.yaml --plain --same-as exam/results/exam-3-plain.json
+```
+
+The desks of the first two exams are still there, with their recordings: `git checkout first-exam` and `exam/exam.yaml`, or
+`git checkout second-exam` and `exam/exam-2.yaml`.
 
 One conversation looks like this:
 
 ```yaml
-- id: p-07                 # p-… for practice, x-… for the exam
+- id: p-07                 # p-… for practice, x-…, y-… and z-… for the exams
   kind: locked out         # one of the kinds below
   at: "02:14"              # Malaysian time in the night from Friday 11 to Saturday 12 December 2026 (from 12:00 on it is still Friday)
   home: 7                  # the home that the message is about (1 to 12)

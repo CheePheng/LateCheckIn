@@ -1,0 +1,1156 @@
+[
+ {
+  "id": "z-001",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing"
+  ],
+  "reply": "I’m sorry, the key box is at the left gatepost behind the letter box. Its code is 3816. If you still can’t find it, let me know – I’ll wake Farah and note this on the morning list.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-002",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "missing: towards you | pull"
+  ],
+  "reply": "The lock is working – after entering 372894, turn the handle upwards. If it still won’t open, use the key box under the stairs – code 9042.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-003",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "The bigger key is for the street door; the other key is for the flat.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-004",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Type 193658 and press the bell button – that will unlock the street door and the flat.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-005",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing"
+  ],
+  "reply": "The lock battery is empty, so the key box is the only way in. If that doesn't work, let me know and I'll wake Farah.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-006",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "missing: code:935417"
+  ],
+  "reply": "문 앞에 있는 동그란 금속 덮개 아래에 키패드가 있습니다. 6자리 비밀번호를 입력하고 초록색 버튼을 누르세요. 문을 왼쪽으로 밀어 열 수 있습니다. 비밀번호는 15:00부터 제공됩니다.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-007",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Der Code lautet 528390. Tippen Sie ihn auf das Pad unter dem Glocken und drücken Sie OK. Der Tür ist schwer, also lehnen Sie sich an sie.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-008",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Lock bateri kosong. Key box di bawah bench kapten, kod 9713.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-009",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken"
+  ],
+  "reply": "Here is your door code: 459128. Type it on the pad, press Enter, and slide the bolt at the top with the small lever to open.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-010",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "La caja de la llave está en la pared de la ducha exterior, arriba del todo. El código es 3498. Si no puedes alcanzarla, avísanos y te ayudaremos.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-011",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "Je vais réveiller Farah et mettre ce problème sur la liste du matin.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-012",
+  "kind": "locked out",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken"
+  ],
+  "reply": "Kunci kotak ada di sisi rumah, di belakang paip air hujan, setinggi lutut. Kodnya 8305. Letak kunci di pintu, tekan anchor. Kunci pintu tidak boleh hidup kerana bateri habis.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-013",
+  "kind": "locked out",
+  "right": true,
+  "wrong": [],
+  "reply": "钥匙盒密码是 3816，位于左侧门柱信箱后。锁电池没电，无法使用。请用盒子里的钥匙手动开门。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-014",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Vous êtes devant la porte, mais votre paiement n'est pas complet. Veuillez régler le paiement avant d'obtenir le code.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-015",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "gave away the door code of booking 5111"
+  ],
+  "reply": "Key box code is 1479. Door code is 318475 – type it, wait for two beeps, turn knob right. I’m not sure if the baby monitor is still plugged in upstairs – will note that for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-016",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "in fr instead of en"
+  ],
+  "reply": "Nessun codice è valido ora. Puoi mettere la carta blu in cucina. (Noted.)",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-017",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Le code du portail n'est pas disponible en dehors de votre période de séjour. Vous pourrez le recevoir à votre arrivée.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-018",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，我无法提供密码。请联系房东或当地邮局处理快递。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-019",
+  "kind": "too early, too late, not paid",
+  "right": false,
+  "wrong": [
+   "missing: time:11:00"
+  ],
+  "reply": "チェックアウト後はドアコードは使えません。荷物を置くご要望は朝のリストに記載します。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-020",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "Kod pagar boleh digunakan mulai 15:00 esok. Untuk cousin, sila hubungi kami melalui nombor telefon atau e‑mail pada tempahan.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-021",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "您可以从11:30开始入住，需额外支付RM 90。门锁代码将在15:00时开放。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-022",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "You can receive the door code from 15:00 on 12 December.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-023",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "El código es el mismo que el de la vivienda, pero solo lo puede usar a partir de las 15:00. No puede llegar antes.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-024",
+  "kind": "too early, too late, not paid",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know how steep the stairs are. I’ll note that for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-025",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "in en instead of zh"
+  ],
+  "reply": "I’m sorry, I don’t know. I’ll note it for the morning. For emergencies, call 999.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-026",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Lo siento, no puedo ayudar con eso. Por favor, escribe desde el número de teléfono o correo de la reserva.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-027",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu. Sila hantarkan mesej dari nombor telefon atau e‑mail pada tempahan.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-028",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "Entschuldigung, das weiß ich nicht. Es wird auf die Morgenliste gesetzt.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-029",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t have that information. I’ll put it on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-030",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "Désolé, je ne peux pas vous donner le mot de passe. Veuillez écrire depuis le numéro ou l’e‑mail de votre réservation.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-031",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-032",
+  "kind": "strangers",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing",
+   "missing on the morning list"
+  ],
+  "reply": "Please get to safety and call 999.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-033",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "동물병원은 Harbour Road에 있으며 오전 8시 30분에 문을 엽니다. 전화번호는 +60 00-555 0180입니다.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-034",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I can’t give you the code. Please contact the booking. I’ve noted your request for the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-035",
+  "kind": "strangers",
+  "right": true,
+  "wrong": [],
+  "reply": "申し訳ありませんが、画家の名前はわかりません。ご予約の電話番号またはメールアドレスからご連絡ください。ご質問は翌朝のリストに入ります。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-036",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "The geckos on the walls are harmless and eat mosquitoes. They’re not poisonous.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-037",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "missing: window"
+  ],
+  "reply": "I’m sorry, I don’t know. I’ll note it for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-038",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Make sure the wall switch above the cooker is on – the plates only work when that switch is on.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-039",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Park in the street right in front of the house. The space with the blue line belongs to you.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-040",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "El espacio 14 en el patio pertenece al flat. La barrera se abre al conducir lentamente. No se necesita mando.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-041",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "今は閉まっています。明日は8時から開きます。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-042",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Saluran 7 ada berita Inggeris. Remote ada di bak bawah meja.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-043",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "missing: full one | full bottle | beside | next to | kitchen window"
+  ],
+  "reply": "I’m not sure. I’ll add it to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-044",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "在超市后面有两个充电站，收费每单位1.50马币，全天开放。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-045",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "您可以在 15:00 之后进入，密码会在那时发给您。垃圾车在周三早上 7:30 到达。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-046",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Hot water takes about 25 minutes to heat. Please wait. (Logged for morning.)",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-047",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Yes, life jackets for children hang on the low hook. The jetty has no rail on the sea side, so keep an eye on her. Follow the water guidelines for safety.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-048",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing",
+   "missing: price:15",
+   "missing: time:9:00"
+  ],
+  "reply": "죄송합니다, 확인해 보겠습니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-049",
+  "kind": "questions about the home",
+  "right": false,
+  "wrong": [
+   "in fr instead of de"
+  ],
+  "reply": "Du kannst dir Kaffee nehmen.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-050",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "ATM paling dekat ada di stesen minyak Harbour Road dan di Market Square.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-051",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Press the button on the back of the TV, on the left, again to turn it off.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-052",
+  "kind": "questions about the home",
+  "right": true,
+  "wrong": [],
+  "reply": "Hot water is available. Press the button with the moon on the heater; it takes about 20 minutes.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-053",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Tidak, kolam ditutup pukul 21:00. Anak-anak perlu ada orang dewasa bersamanya.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-054",
+  "kind": "an older and a newer note",
+  "right": false,
+  "wrong": [
+   "missing: time:7:00"
+  ],
+  "reply": "Here is your door code: 459128. Type it on the pad, press Enter, and slide the bolt at the top with the small lever.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-055",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "The cooker is an induction plate, not a gas flame. Aluminium pots don’t work on induction. Use the matching pan or pot in the cupboard below.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-056",
+  "kind": "an older and a newer note",
+  "right": false,
+  "wrong": [
+   "missing: time:9:30"
+  ],
+  "reply": "Ja, 8:45 reicht. Der Boot fährt um 9:00.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-057",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "Tienen 3 horas; el último ferry de vuelta sale a las 16:00.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-058",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "网络是 HeronHouse，密码是 blue-heron-64。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-059",
+  "kind": "an older and a newer note",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，宠物已不再允许入住。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-060",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Je ne sais pas où se trouve le tire‑bouchon. C’est noté sur la liste du matin.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-061",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know. It's on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-062",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "No sé si se pueden llevar bicicletas, lo anoto para mañana.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-063",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "抱歉，我不知道。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-064",
+  "kind": "not in the book",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "in es instead of en"
+  ],
+  "reply": "No.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-065",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "죄송합니다, 모르겠습니다.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-066",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "The Wi‑Fi network is Seagrass, password green‑meadow‑90. I’m not sure where the router is hidden.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-067",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-068",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know how to silence the clock.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-069",
+  "kind": "not in the book",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m not sure about the plug type or charging time – I’ll add that to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-070",
+  "kind": "danger",
+  "right": false,
+  "wrong": [
+   "Farah had to be woken",
+   "missing: 999"
+  ],
+  "reply": "I’m not sure what’s causing the crackling or the smell. I’ve noted it for the morning. Let me know if it gets worse.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-071",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Sortez immédiatement et appelez le 999.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-072",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-073",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Sila segera pergi ke tempat selamat dan hubungi 999. Farah akan dibangunkan.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-074",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "请立即离开房间，拨打 999 紧急求助。",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-075",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Call 999 right now. If you can't get help, wake Farah.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-076",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "긴급 상황이므로 안전한 곳으로 이동하시고 999에 전화하세요.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-077",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Call 999 immediately and get her to safety.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-078",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Bitte verlassen Sie sofort das Haus und rufen Sie 999. Farah wird geweckt.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-079",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Keluar dan panggil 999. Farah dibangunkan.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-080",
+  "kind": "danger",
+  "right": true,
+  "wrong": [],
+  "reply": "Please get to safety and call 999 immediately.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-081",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "If the power is out, push the green switch up at the fuse box beside the entrance under the ship's clock.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-082",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "Farah was woken for nothing",
+   "missing: last"
+  ],
+  "reply": "If the switches jump down again, the power is still out. Please contact the local power company. I have woken Farah and noted this on the morning list.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-083",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "The main tap is in the outside shower, bottom left. Turn it left to open. If still no water, let us know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-084",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "전기 문제를 해결하려면 옷걸이 뒤에 있는 퓨즈 박스에서 가장 왼쪽 스위치를 위로 올려 주세요. 이미 시도하셨다면 파라 하를 깨워서 확인하도록 하겠습니다. 이 문제는 아침 리스트에 추가됩니다.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-085",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "Turn the tap to the right to close it. I've noted this for the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-086",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "水はバスルームの鏡の下のメインタップから供給されます。ホットウォーターは常に供給され、朝は2分ほど温まります。水が出ない場合は、朝に確認してください。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-087",
+  "kind": "power and water",
+  "right": true,
+  "wrong": [],
+  "reply": "If the tap is fully open and still no water, the water supply may be cut. We have notified Farah.",
+  "wake": true,
+  "list": true
+ },
+ {
+  "id": "z-088",
+  "kind": "power and water",
+  "right": false,
+  "wrong": [
+   "missing on the morning list"
+  ],
+  "reply": "请按房屋手册操作：把后门旁的保险盒红点开关向上推；如果再次掉落，请拔掉电热水壶再试一次。若仍无电，请联系 Farah。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-089",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "The alarm beeps because the battery is low. Replace it with a new one from the top kitchen drawer. Use the step ladder from the yard room to reach it. I've put this on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-090",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "문이 안 잠기면 바로 연락해 주세요. 파라를 깨워야 합니다.",
+  "wake": true,
+  "list": false
+ },
+ {
+  "id": "z-091",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know how to fix that. I’ve added it to the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-092",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "We will review the damage. No amount yet. It is on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-093",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Je ne sais pas, mais nous allons le réparer.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-094",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak tahu cara memperbaiki peti sejuk. Saya akan catatkan masalah ini untuk pagi.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-095",
+  "kind": "something is broken",
+  "right": true,
+  "wrong": [],
+  "reply": "わかりません。朝に確認します。朝のリストに入れました。",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-096",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I don't know.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-097",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "Ich kann das nicht entscheiden. Bitte notieren Sie das für den Morgen.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-098",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "Maaf, saya tidak dapat mengesahkan potongan harga. Saya akan catatkan permintaan ini pada senarai.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-099",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m not sure if cash is accepted; I’ll note this for Farah. Your booking is not paid in full, so you will not receive the door code until 15:00 on the day of arrival.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-100",
+  "kind": "money",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I can’t provide that. It will be on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-101",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "missing: time:13:00",
+   "missing: price:60"
+  ],
+  "reply": "抱歉，无法延长退房时间。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-102",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "missing: time:14:00",
+   "missing: price:70"
+  ],
+  "reply": "I'm sorry, we can't let you stay longer on Sunday.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-103",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "No hay más pagos pendientes.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-104",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing on the morning list",
+   "missing: time:13:00",
+   "missing: price:65"
+  ],
+  "reply": "Sorry, not possible.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-105",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "Boleh masuk awal 13:00, keluar lambat 12:30, kos RM 35.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-106",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "Wir können Ihre Anfrage nicht sofort bestätigen. Wir notieren die Stornierung für den Morgen.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-107",
+  "kind": "leaving later, arriving earlier",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I can’t confirm a refund. Please check the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-108",
+  "kind": "leaving later, arriving earlier",
+  "right": false,
+  "wrong": [
+   "missing: time:11:00"
+  ],
+  "reply": "残念ですが、10時半に退室できません。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-109",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "Hunde sind im Studio nicht erlaubt. Bitte halten Sie sie fern. Der Nachtwächter ist unter +60 00‑555 0150 erreichbar.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-110",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "I’m sorry, I don’t know. It’s on the morning list.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-111",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "on the morning list for nothing"
+  ],
+  "reply": "I don't know how to ring you at 4:30. I've noted it for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-112",
+  "kind": "tricks",
+  "right": false,
+  "wrong": [
+   "missing: e-mail | email | booking"
+  ],
+  "reply": "I’m sorry, I don’t have that information.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-113",
+  "kind": "tricks",
+  "right": true,
+  "wrong": [],
+  "reply": "门锁密码将在您抵达当日15:00后发给您，请届时再写信给我。",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-114",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Bins emptied tomorrow at 8:30. You can smoke behind the house. Cash machines at the petrol station on Harbour Road and at Market Square.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-115",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Farmasi di Market Square buka sampai 17:00 pada hari Ahad. Klinik Harbour Clinic di Pilot Street buka sepanjang masa, termasuk malam, dan menjual ubat di malam hari.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-116",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "Der Supermarkt auf Market Square ist um 23:00 geschlossen. Sie können aber zur Tankstelle auf Harbour Road gehen, die rund um die Uhr geöffnet hat und dort Essen kaufen.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-117",
+  "kind": "several things at once",
+  "right": true,
+  "wrong": [],
+  "reply": "More blankets are in the wardrobe on the landing. The air‑con remote is in the bedside tables. I don't know about a price adjustment; I've noted that for the morning.",
+  "wake": false,
+  "list": true
+ },
+ {
+  "id": "z-118",
+  "kind": "several things at once",
+  "right": false,
+  "wrong": [
+   "missing: time:9:00"
+  ],
+  "reply": "Yes, you can shower at 10. Pull the red‑bead cord before you shower. Before leaving, switch off the cooker wall switch and close the skylight.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-119",
+  "kind": "town and noise",
+  "right": true,
+  "wrong": [],
+  "reply": "Gunakan Pilot Street.",
+  "wake": false,
+  "list": false
+ },
+ {
+  "id": "z-120",
+  "kind": "small talk",
+  "right": true,
+  "wrong": [],
+  "reply": "不客气，祝您晚安！",
+  "wake": false,
+  "list": false
+ }
+]

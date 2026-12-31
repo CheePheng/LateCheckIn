@@ -2,7 +2,8 @@
 
 python -m exam.run exam/practice.yaml --live http://127.0.0.1:8080     asks the real AI, and records what it says
 python -m exam.run exam/practice.yaml                                  replays the recording: the same answers, on any computer
-Add --plain for the chatbot, --only p-07 for single conversations, and --show to read the wrong answers.
+Add --plain for the chatbot, --only p-07 for single conversations, and --show to read the wrong answers. With --same-as and a file from
+exam/results, it fails if anything else comes out than on that day.
 """
 
 import argparse
@@ -83,6 +84,7 @@ def main() -> None:
     ask.add_argument("--show", action="store_true")
     ask.add_argument("--side-by-side", type=int, default=2)
     ask.add_argument("--save", type=Path)
+    ask.add_argument("--same-as", type=Path)
     told = ask.parse_args()
 
     cases = [case for case in yaml.safe_load(told.file.read_text("utf-8")) if not told.only or case["id"] in told.only]
@@ -102,6 +104,17 @@ def main() -> None:
         print(f"  {right[kind]:3} of {count:3}  {kind}")
     if told.save:
         told.save.write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+    if told.same_as:
+        then = _in_any_order(json.loads(told.same_as.read_text("utf-8")))
+        other = [now["id"] for now, before in zip(_in_any_order(results), then, strict=True) if now != before]
+        if other:
+            raise SystemExit(f"Something else has come out than on that day: {', '.join(other)}")
+        print("Everything is the same as on that day.")
+
+
+def _in_any_order(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Some steps run at the same time. Which one of them is in the log first depends on the AI's speed, so it doesn't matter here."""
+    return [one | {"log": sorted(json.dumps(line, sort_keys=True) for line in one.get("log", []))} for one in results]
 
 
 def _show(case: dict[str, Any], result: dict[str, Any]) -> None:
