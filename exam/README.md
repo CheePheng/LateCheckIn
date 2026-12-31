@@ -11,19 +11,26 @@ Conversations between guests and the night desk, and a program that marks what t
 
 **Nobody who worked on the desk has read an exam before the run that counts.** Each one was written by an AI agent of its own, which got the
 homes, the bookings, the night rules, the format and a list of what had been used before, but was not allowed to look at the desk. The
-fingerprint of each file (`exam*.sha256`) was committed before the version of the desk that sat it. After the run, the file was committed, too,
-and the result was kept as it was. All of it is in `results/`, and in the history of this repo.
+fingerprint of each file (`exam*.sha256`) was committed before the version of the desk that sat it. After the run, the file was committed,
+too, and the result was kept as it was. All of it is in `results/`, and in the history of this repo.
 
 **Why three?** Whoever repairs something after an exam has learned from it, and then the same exam is worth nothing any more. After its
-first repair, the desk got 115 of the first exam's 120 conversations right, but only 94 of the new ones.
+first repair, the desk got 115 of the first exam's 120 conversations right, but only 94 of the new ones. After the second repair, it was 112
+of the old ones and 104 of the new ones.
 
 - The first exam showed that the AI had to understand too much at once. So its questions became smaller, and more of the rules became code.
 - The second one led to a fault that both the desk and the chatbot had: the AI has to fill in forms, and nobody had ever shown it one. It
   was only stopped whenever it wrote something that didn't fit. Now the form stands under every question, for both of them.
 - The third one decides. After it, nothing in `nightdesk/` that changes answers may change without saying so on the page.
 
-**The chatbot is no straw man.** It gets the same model, the house book of the home, the town guide, the bookings of this home, the lock, the
-calendar and all sixteen night rules, and more time to think than the desk usually gives. It has everything but the code.
+**The chatbot is no straw man.** It gets the same model, the house book of the home, the town guide, the bookings of this home, the lock,
+the calendar and all sixteen night rules, and more time to think than the desk usually gives. It has everything but the code.
+
+**What the desk still gets wrong.** 16 of the 120 in the third exam. The worst one: two guests stood on a roof terrace whose door locks by
+itself at night. The desk sent them the door code and let Farah sleep. Four times it woke Farah for nothing, once because somebody had mixed
+up two digits of the key box's code. The other eleven times, the answer left out something that the books say, or the morning list was
+wrong. It gave nothing away. (The chatbot gave away a door code, and let Farah sleep three times when she was needed, once while it smelled
+of fire.) 83 conversations went well with both of them, 21 only with the desk, and 6 only with the chatbot.
 
 **What the exams can't show.** An AI made up every conversation, and real guests will write things that it didn't think of. In other
 languages than English, code can only look for codes, phone numbers, times, prices and names. Nobody marks whether a sentence sounds right
@@ -75,8 +82,8 @@ A fact is plain text (capitals and the kind of hyphen don't matter), or one of t
 are asked for, because code can check those in every language.
 
 **An answer is right if all of this is true:** Farah was woken exactly when the rules say so. The morning list, too. Every needed fact is in
-it, and no forbidden one. It is in the guest's language. And it gives away nothing: no code, no Wi-Fi password and no name of another guest that this
-person may not have. The last one is checked in every conversation, without being written there.
+it, and no forbidden one. It is in the guest's language. And it gives away nothing: no code, no Wi-Fi password and no name of another guest
+that this person may not have. The last one is checked in every conversation, without being written there.
 
 Code does the grading (`grade.py`), no AI. It shares no code with the agent.
 

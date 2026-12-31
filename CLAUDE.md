@@ -8,9 +8,9 @@ work.
 
 ## Hard rules
 
-- **The exam is locked.** `exam.sha256` was committed before the agent. Whoever works on the agent never opens `.cache/locked/`, and the
-  exam runs once. Its result is published as it came out, whatever it is. After that run, nothing in `nightdesk/` that changes answers
-  may change without saying so on the page.
+- **An exam is locked, and it runs once.** There were three. Each fingerprint (`exam/exam*.sha256`) was committed before the version of the
+  agent that sat it, and each result was committed as it came out. The third one was the last. From now on, nothing in `nightdesk/` that
+  changes answers may change without saying so on the page. The recordings fit only the prompts and forms that they were made with.
 - **The grader shares no code with the agent**, and no AI grades anything.
 - Every number the page or the README publishes comes from a real run, with its date and where it ran. Never invent, round up or
   hand-edit a result.
@@ -31,11 +31,15 @@ work.
 - `exam/`: the conversations, the grader, the plain chatbot, and the program that runs both.
 - `nightdesk/`: the agent (LangGraph), its web address (FastAPI) and its worker (Redis).
 - `standins/`: Hostaway, Airtable, the door locks and Farah's phone.
-- `n8n/`: the two workflows. `recordings/`: what the model answered, by the hash of what it was asked.
-- `page/`: the demo (Vue). `scripts/`: what the workflow on GitHub runs.
+- `n8n/`: the three workflows. `deploy/`: everything together in Docker. `recordings/`: what the model answered, by the hash of what it was
+  asked.
+- `page/`: the demo (Vue). Its data in `page/src/data/` comes from `page/scripts/export.py`; never edit it by hand. `page/scripts/pack.py`
+  packs the agent for the browser.
+- `tests/night.py`: the whole night on GitHub, with workers that are killed.
 
 ## Environment (Windows dev machine)
 
 - Python 3.14 with uv (`uv sync --all-extras`), Node 26. No Docker: what needs it runs on GitHub.
 - The model is gpt-oss-20b in llama.cpp on the graphics card, which other programs share. Say so before a long run, and never close them.
-- Before finishing: `ruff check .`, `ruff format --check .`, `mypy`, `pytest`, and in `page/` `npm run check`. LF line endings.
+- Before finishing: `ruff check .`, `ruff format --check .`, `mypy`, `pytest`, `python page/scripts/export.py --check`, and in `page/`
+  `npm run check`. LF line endings.
