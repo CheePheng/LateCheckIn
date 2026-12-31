@@ -28,6 +28,16 @@ def key(system: str, user: str, schema: dict[str, Any]) -> str:
     return hashlib.sha256(everything.encode()).hexdigest()[:20]
 
 
+def with_the_form(system: str, form: str, schema: dict[str, Any]) -> str:
+    """The AI has to see the form. A server that only stops it from writing anything else isn't enough: then it plans one answer, and has to
+    squeeze it into another one. This is how gpt-oss has learned it: https://developers.openai.com/cookbook/articles/openai-harmony"""
+    return f"{system}\n\n# Response Formats\n\n## {form.replace(' ', '_')}\n\n{json.dumps(schema, ensure_ascii=False)}"
+
+
+# Second looks happen seldom, and much depends on them. So the AI gets more time to think for them.
+SLOWLY = {"look twice", "sort again", "where", "choose again", "compare"}
+
+
 class Live:
     """Any server that speaks OpenAI's chat format and keeps to a JSON schema, such as llama.cpp."""
 
@@ -38,12 +48,12 @@ class Live:
     async def fill(self, form: str, system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
         question = {
             "model": self.name,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": [{"role": "system", "content": with_the_form(system, form, schema)}, {"role": "user", "content": user}],
             "response_format": {"type": "json_schema", "json_schema": {"name": form, "schema": schema, "strict": True}},
             "temperature": 0,
             "seed": 7,
             "max_tokens": 3000,
-            "chat_template_kwargs": {"reasoning_effort": self.effort},
+            "chat_template_kwargs": {"reasoning_effort": "medium" if form in SLOWLY else self.effort},
         }
         why = Down
         for again in range(3):
@@ -87,7 +97,8 @@ class NotRecorded(LookupError):
 
 
 class Recorded:
-    """Gives the answers that the real model gave when it was asked the same thing. With the pace 1 they take as long as they once took."""
+    """Gives the answers that the real model gave when it was asked the same thing. With the pace 1 they take as long as they once took, but
+    never more than ten seconds. Once in a while the model has thought for much longer."""
 
     def __init__(self, answers: dict[str, dict[str, Any]], pace: float = 0) -> None:
         self.answers, self.pace = answers, pace
@@ -97,7 +108,7 @@ class Recorded:
         if number not in self.answers:
             raise NotRecorded(f"{form} {number}: {user[-200:]}")
         if self.pace:
-            await asyncio.sleep(self.answers[number]["seconds"] * self.pace)
+            await asyncio.sleep(min(self.answers[number]["seconds"] * self.pace, 10))
         return _said(self.answers[number])
 
 

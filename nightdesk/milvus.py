@@ -9,7 +9,7 @@ from pymilvus import DataType, MilvusClient
 from nightdesk.book import TOWN, Note, Vector
 
 NOTES = "notes"
-HERE = "listing in [{home}, {town}]"
+HERE = "listing in {here}"  # Milvus takes a list only as a whole.
 FIELDS = ["note", "listing", "about", "text", "secret"]
 
 
@@ -57,6 +57,12 @@ class Milvus:
         )
         return next((self._note(row).for_eyes(secrets) for row in rows), None)
 
+    async def house(self, listing: int, secrets: bool) -> list[Note]:
+        rows: Iterable[dict[str, Any]] = await asyncio.to_thread(
+            self.client.query, NOTES, "listing == {home}", FIELDS, filter_params={"home": listing}
+        )
+        return sorted((self._note(row).for_eyes(secrets) for row in rows), key=lambda note: note.id)
+
     async def search(self, listing: int | None, vectors: list[Vector], secrets: bool, limit: int = 5) -> list[list[Note]]:
         found: Any = await asyncio.to_thread(
             self.client.search,
@@ -71,4 +77,4 @@ class Milvus:
 
     @staticmethod
     def _here(listing: int | None) -> dict[str, Any]:
-        return {"home": TOWN if listing is None else listing, "town": TOWN}
+        return {"here": [TOWN if listing is None else listing, TOWN]}

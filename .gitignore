@@ -4,6 +4,9 @@
 artifacts/
 node_modules/
 dist/
+page/.build/
+page/public/python/
+page/public/night.json
 __pycache__/
 *.pyc
 .pytest_cache/

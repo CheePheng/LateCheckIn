@@ -57,3 +57,17 @@ async def test_a_server_that_fails_is_never_recorded(tmp_path: Path, monkeypatch
         await model.Recorder(live(503, 503, 503), file).fill("test", "system", "user", FORM)
     assert not isinstance(gone.value, model.Lost) and not file.exists()
     assert await model.Recorder(live(503, '{"word": "key"}'), file).fill("test", "system", "user", FORM) == {"word": "key"}
+
+
+async def test_the_ai_sees_the_form_that_it_has_to_fill_in() -> None:
+    """Without it, the AI planned a sentence of its own, and the server forced it into the name of some note."""
+    asked: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(json.loads(request.content)["messages"][0]["content"])
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"word": "key"}'}}]})
+
+    ai = model.Live("http://model")
+    ai.http = httpx.AsyncClient(transport=httpx.MockTransport(answer), base_url="http://model")
+    await ai.fill("choose again", "You look things up.", "user", FORM)
+    assert asked == [f"You look things up.\n\n# Response Formats\n\n## choose_again\n\n{json.dumps(FORM)}"]

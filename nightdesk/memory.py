@@ -58,12 +58,17 @@ class RedisMemory(BaseCheckpointSaver[str]):
         return self._config(where, checkpoint["id"])
 
     async def aput_writes(self, config: RunnableConfig, writes: Sequence[tuple[str, Any]], task_id: str, task_path: str = "") -> None:
-        """What a single task has finished, before the whole step is."""
+        """What a single task has finished, before the whole step is. All of it at once: half of it would count as a finished task."""
         name, step = self._name(config), config["configurable"]["checkpoint_id"]
-        for index, (channel, value) in enumerate(writes):
-            place = WRITES_IDX_MAP.get(channel, index)
-            field, packed = f"write:{step}:{task_path}:{task_id}:{place}", self._pack([task_id, channel, value])
-            await (self.redis.hset(name, field, packed) if place < 0 else self.redis.hsetnx(name, field, packed))
+        async with self.redis.pipeline(transaction=True) as together:
+            for index, (channel, value) in enumerate(writes):
+                place = WRITES_IDX_MAP.get(channel, index)
+                field, packed = f"write:{step}:{task_path}:{task_id}:{place}", self._pack([task_id, channel, value])
+                if place < 0:
+                    together.hset(name, field, packed)
+                else:
+                    together.hsetnx(name, field, packed)
+            await together.execute()
 
     async def aget_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
         where, saved = config["configurable"], await self._fields(self._name(config))

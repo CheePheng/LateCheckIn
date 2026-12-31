@@ -12,6 +12,7 @@ import asyncio
 import json
 import sys
 from collections.abc import Callable
+from contextlib import aclosing
 from pathlib import Path
 from typing import Any
 
@@ -28,13 +29,16 @@ FOLDER = Path(__file__).parent.parent
 RECORDINGS = FOLDER / "recordings"
 SCENES: dict[str, dict[str, Any]] = {s["id"]: s for s in yaml.safe_load((FOLDER / "world" / "scenes.yaml").read_text("utf-8"))}
 type Tell = Callable[[str], object]
+TIME_TO_READ = 0.34
+"""Steps of code take a millisecond. Nobody could read along, so on the page the next step waits this long after every line."""
 
 
 class Show:
     """One conversation with the desk, for as long as somebody watches. It can be switched off at any moment, and go on after that."""
 
-    def __init__(self, model: Model, vectors: RecordedVectors) -> None:
+    def __init__(self, model: Model, vectors: RecordedVectors, time_to_read: float = 0) -> None:
         self.model, self.vectors, self.scene = model, vectors, ""
+        self.time_to_read, self.read_until = time_to_read, 0.0
         self.conversation = self.message = 0
         self.running: asyncio.Future[None] | None = None
 
@@ -52,8 +56,9 @@ class Show:
     async def _at_once(self) -> None:
         """Nobody watches this one, so nobody has to wait for it."""
         pace, self.model.pace = getattr(self.model, "pace", 0), 0  # type: ignore[attr-defined]
+        time_to_read, self.time_to_read = self.time_to_read, 0
         await self.answer(lambda _: None)
-        self.model.pace = pace  # type: ignore[attr-defined]
+        self.model.pace, self.time_to_read = pace, time_to_read  # type: ignore[attr-defined]
 
     async def answer(self, tell: Tell) -> str:
         return await self._run({"conversation": self.conversation, "message": self.message}, tell)
@@ -82,21 +87,36 @@ class Show:
         return "waits" if saved.next else "done"
 
     async def _play(self, start: Any, tell: Tell) -> None:
-        """Tells the page which step begins, and what every step has written into the log."""
+        """Tells the page which step begins, and what every step has written into the log.
+
+        If one of two steps was done when the computer died, the next computer tells its lines again. They are marked, so that nobody has
+        to read them twice.
+        """
         thread = self.desk.thread(self.conversation, self.message)
-        events: Any = self.desk.graph.astream(start, thread, stream_mode=["tasks", "updates"], durability="sync")
-        async for mode, event in events:
-            if mode == "tasks" and "input" in event:
-                tell(json.dumps({"begins": event["name"]}))
-            for changes in event.values() if mode == "updates" else []:
-                if not isinstance(changes, dict):
-                    continue
-                if changes.get("english") and "log" in changes:
-                    tell(json.dumps({"asked": changes["english"]}, ensure_ascii=False))
-                if plan := changes.get("plan"):
-                    tell(json.dumps({"answer": in_english(plan)}, ensure_ascii=False))
-                for line in changes.get("log", []):
-                    tell(json.dumps({"log": line}, ensure_ascii=False))
+        stream: Any = self.desk.graph.astream(start, thread, stream_mode=["tasks", "updates"], durability="sync")
+        async with aclosing(stream) as events:
+            async for mode, event in events:
+                if mode == "tasks" and "input" in event:
+                    await self._let_them_read()
+                    tell(json.dumps({"begins": event["name"]}))
+                again = {"again": True} if "__metadata__" in event else {}
+                for changes in event.values() if mode == "updates" else []:
+                    if not isinstance(changes, dict):
+                        continue
+                    if changes.get("english") and "log" in changes:
+                        tell(json.dumps({"asked": changes["english"]}, ensure_ascii=False))
+                    if plan := changes.get("plan"):
+                        tell(json.dumps({"answer": in_english(plan)}, ensure_ascii=False))
+                    for line in changes.get("log", []):
+                        tell(json.dumps({"log": line, **again}, ensure_ascii=False))
+                        if not again:
+                            self.read_until = max(self.read_until, asyncio.get_running_loop().time()) + self.time_to_read
+
+    async def _let_them_read(self) -> None:
+        """LangGraph has saved the last step here, and starts the next one only after this. So the plug stops exactly what they see."""
+        still = self.read_until - asyncio.get_running_loop().time()
+        if still > 0:
+            await asyncio.sleep(still)
 
 
 async def play_all(model: Model, vectors: RecordedVectors) -> list[dict[str, Any]]:

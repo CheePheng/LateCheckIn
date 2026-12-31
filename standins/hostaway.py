@@ -35,6 +35,8 @@ class Settings:
     pauses: tuple[float, ...] = (60, 240, 960)
     # "There are the cases when you can receive more than one notification about the same update."
     every_nth_twice: int = 5
+    # No documentation says so, but it happens everywhere: an error comes back, and every second time the message has gone out all the same.
+    every_nth_send_fails: int = 0
 
 
 @dataclass
@@ -46,6 +48,8 @@ class Hostaway:
     log: list[dict[str, Any]] = field(default_factory=list)
     tokens: set[str] = field(default_factory=set)
     deliveries: set[asyncio.Task[None]] = field(default_factory=set)
+    sends: int = 0
+    failed_sends: int = 0
 
     def __post_init__(self) -> None:
         self.sending = Window(self.settings.messages_a_minute, 60)
@@ -255,9 +259,15 @@ def app(hostaway: Hostaway) -> FastAPI:
             return fail(404, "Conversation not found")
         if not str(content.get("body", "")).strip():
             return fail(400, "body is required")
+        hostaway.sends += 1
+        every = hostaway.settings.every_nth_send_fails
+        fails = bool(every) and hostaway.sends % every == 0
+        hostaway.failed_sends += fails
+        if fails and hostaway.failed_sends % 2:
+            return fail(502, "Bad Gateway")
         last = max(m["date"] for m in hostaway.messages if m["conversationId"] == number)
         sent = hostaway.add_message(number, content["body"], False, datetime.fromisoformat(last + "+00:00") + timedelta(seconds=20))
-        return ok(sent)
+        return fail(502, "Bad Gateway") if fails else ok(sent)
 
     @standin.post("/conversations")
     async def start(request: Request) -> JSONResponse:
@@ -283,6 +293,10 @@ def app(hostaway: Hostaway) -> FastAPI:
     @standin.get("/messages")
     async def all_messages() -> JSONResponse:
         return ok(hostaway.messages)
+
+    @standin.get("/failed-sends")
+    async def failed_sends() -> JSONResponse:
+        return ok(hostaway.failed_sends)
 
     @standin.get("/webhook-log")
     async def webhook_log() -> JSONResponse:

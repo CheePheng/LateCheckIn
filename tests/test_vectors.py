@@ -20,7 +20,7 @@ def test_a_packed_vector_points_in_the_same_direction() -> None:
 @pytest.mark.skipif("SMALL_MODEL" not in os.environ, reason="downloads the small model (67 MB)")
 def test_the_recorded_vectors_are_the_ones_of_the_small_model() -> None:
     recorded = vectors.Recorded(FILE)
-    some = sorted(recorded.packed)[::20]
+    some = sorted(recorded.packed)[::9]
     assert len(some) > 30
     for text, fresh in zip(some, vectors.live().embed(some), strict=True):
         assert _same_direction([float(x) for x in fresh], recorded.one(text)) > 0.995, text

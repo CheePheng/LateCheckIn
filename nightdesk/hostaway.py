@@ -63,9 +63,18 @@ class Hostaway:
         days = {"startDate": first.isoformat(), "endDate": last.isoformat(), "includeResources": 1}
         return list(await self._call("GET", f"/v1/listings/{listing}/calendar", params=days))
 
-    async def send(self, conversation: int, text: str, kind: str) -> dict[str, Any]:
+    async def send(self, conversation: int, text: str, kind: str) -> bool:
+        """Sends a message once. False means that Hostaway has failed. It can have gone out all the same, so somebody has to look."""
         content = {"body": text, "communicationType": kind}
-        return dict(await self._call("POST", f"/v1/conversations/{conversation}/messages", json=content))
+        try:
+            await self._call("POST", f"/v1/conversations/{conversation}/messages", json=content)
+        except httpx.TransportError:
+            return False
+        except httpx.HTTPStatusError as error:
+            if error.response.status_code < 500:
+                raise
+            return False
+        return True
 
     async def _call(self, method: str, path: str, **more: Any) -> Any:
         refused = failed = 0
@@ -80,7 +89,7 @@ class Hostaway:
             elif answer.status_code == 403 and failed < 2:
                 failed += 1
                 await self._sign_in()
-            elif answer.status_code >= 500 and failed < 4:
+            elif answer.status_code >= 500 and method == "GET" and failed < 4:
                 failed += 1
                 await self.sleep(2**failed * 0.25)
             else:

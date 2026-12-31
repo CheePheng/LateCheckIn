@@ -1,9 +1,10 @@
 """Puts the desk together for a server. Everything that differs from place to place comes from the environment."""
 
+import asyncio
 import contextlib
 import os
 from collections.abc import AsyncIterator
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 from langgraph.graph.state import CompiledStateGraph
@@ -31,6 +32,25 @@ class SharedToken:
 
     async def set(self, token: str) -> None:
         await self.redis.set("desk:token", token)
+
+
+class SharedTurns:
+    """Airtable takes five requests a second from all workers together, so they take turns with their errands.
+
+    After the sixth request it closes for half a minute. If everybody who has waited came back at the same moment, it would close again.
+    """
+
+    # In n8n, a call makes three requests at once and one more when it is answered. A line on the list makes one.
+    SECONDS: ClassVar = {"wake": 2, "morning-list": 0.5}
+
+    def __init__(self, redis: Redis, second: float = 1) -> None:
+        self.redis, self.second = redis, second
+
+    async def wait(self, errand: str) -> None:
+        lasts = int(self.SECONDS[errand] * self.second * 1000)
+        while not await self.redis.set("desk:turn", errand, px=lasts, nx=True):
+            # A call asks far more often. So it doesn't wait behind the whole list.
+            await asyncio.sleep(self.second * (0.02 if errand == "wake" else 0.2))
 
 
 def redis() -> Redis:
@@ -66,7 +86,7 @@ async def a_desk() -> AsyncIterator[tuple[Redis, CompiledStateGraph[Any, Any, An
         httpx.AsyncClient(base_url=os.environ["LOCKS_URL"], timeout=20) as locks,
         httpx.AsyncClient(base_url=os.environ["ERRANDS_URL"], timeout=20, headers={"X-Desk-Key": os.environ["DESK_KEY"]}) as n8n,
     ):
-        errands = N8n(n8n)
+        errands = N8n(n8n, SharedTurns(memory).wait)
         small = vectors.Recorded(RECORDINGS / "vectors.jsonl", vectors.live() if os.environ.get("VECTORS") == "live" else None)
         desk = Desk(
             Hostaway(hostaway, os.environ["HOSTAWAY_CLIENT_ID"], os.environ["HOSTAWAY_CLIENT_SECRET"], SharedToken(memory)),

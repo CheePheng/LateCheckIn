@@ -46,7 +46,9 @@ class Verdict(StrEnum):
     LOOK = "somebody has to look at it"
 
 
+NONE, HOME = "none", "the home"
 TRIED = ["door code", "key box"]
+AT_THE_DOOR, NOBODY_KNOWS = "in front of the door", "they don't say"
 LANGUAGES = {
     "en": "English",
     "ms": "Malay",
@@ -66,6 +68,9 @@ def _form(**fields: Any) -> dict[str, Any]:
 TEXT = {"type": "string"}
 
 DANGER = _form(happens=TEXT, who=TEXT, danger={"type": "string", "enum": list(Danger)})
+AHEAD = _form(facts=TEXT, worst=TEXT, danger={"type": "string", "enum": list(Danger)})
+LOOK_TWICE = _form(facts=TEXT, why=TEXT, danger={"type": "string", "enum": list(Danger)})
+WHERE = _form(says=TEXT, where={"type": "string", "enum": [AT_THE_DOOR, "in the home", "somewhere else", NOBODY_KNOWS]})
 READING = _form(
     language={"type": "string", "enum": [*LANGUAGES, "other"]},
     before=TEXT,
@@ -94,13 +99,23 @@ def places(requests: int, headings: list[str]) -> dict[str, Any]:
     return _form(requests={"type": "array", "items": one, "minItems": requests, "maxItems": requests})
 
 
-def choice(requests: int, ids: list[str]) -> dict[str, Any]:
-    """Only notes that were really found can be chosen: the form knows their numbers."""
-    one = _form(looks_for=TEXT, note={"enum": [*ids, "none"]})
+def choice(requests: int, headings: list[str], first: str = "looks_for") -> dict[str, Any]:
+    """Only notes that were really found can be chosen. The AI calls them by their names: when they had numbers, it mixed up 12-01 and T-12,
+    and offered a bakery to somebody whose door didn't close."""
+    one = _form(
+        **{first: TEXT},
+        about={"type": "string", "enum": [HOME, "the town", "either"]},
+        heading={"type": "string", "enum": [*headings, NONE]},
+        says=TEXT,
+        answers={"type": "boolean"},
+    )
     return _form(requests={"type": "array", "items": one, "minItems": requests, "maxItems": requests})
 
 
-COMPARING = _form(tried=TEXT, advice=TEXT, verdict={"type": "string", "enum": list(Verdict)})
+COMPARING = _form(
+    steps={"type": "array", "maxItems": 4, "items": _form(step=TEXT, they_say=TEXT, tried={"type": "boolean"})},
+    verdict={"type": "string", "enum": list(Verdict)},
+)
 ANSWER = _form(answer=TEXT)
 
 

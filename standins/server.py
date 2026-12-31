@@ -3,6 +3,8 @@
 uvicorn standins.server:app --port 8000
 """
 
+import asyncio
+import contextlib
 import os
 from dataclasses import dataclass, field
 from typing import Any
@@ -49,12 +51,18 @@ def from_environment() -> Services:
         return (await outside.post(address, json=event, auth=login)).status_code
 
     async def give_back(where: str, content: dict[str, Any]) -> None:
-        await outside.post(where, json=content)
+        """Whoever picks up at once is quicker than n8n, which still notes the call and says "409". And sometimes n8n is starting again."""
+        for pause in (1, 2, 4, 8, 16, 32, 32, 32, 0):
+            with contextlib.suppress(httpx.TransportError):
+                if (await outside.post(where, json=content)).is_success:
+                    return
+            await asyncio.sleep(pause)
 
     pauses = tuple(float(pause) for pause in os.environ.get("HOSTAWAY_PAUSES", "60,240,960").split(","))
+    settings = hostaway.Settings(pauses=pauses, every_nth_send_fails=int(os.environ.get("HOSTAWAY_SEND_FAILS_EVERY", "0")))
     picks_up_after = os.environ.get("FARAH_PICKS_UP_AFTER")
     return Services(
-        hostaway=hostaway.Hostaway(hostaway.Settings(pauses=pauses), call_webhook if address else None),
+        hostaway=hostaway.Hostaway(settings, call_webhook if address else None),
         phone=doors_and_phone.Phone(give_back, float(picks_up_after) if picks_up_after else None),
     )
 

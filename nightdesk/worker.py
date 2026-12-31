@@ -10,20 +10,28 @@ import logging
 import os
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
-from typing import Any
+from functools import partial
+from typing import Any, cast
 
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph.state import CompiledStateGraph
-from langgraph.types import Command
+from langgraph.types import Command, StateSnapshot
 from redis.asyncio import Redis
 from redis.asyncio.lock import Lock
 from redis.exceptions import LockError, ResponseError
 
 from nightdesk.errands import Errands
+from nightdesk.memory import TWO_DAYS
 
-JOBS, WORKERS, ANSWERED, FAILED, TAKEN_OVER = "desk:jobs", "workers", "desk:answered", "desk:failed", "desk:taken-over"
+JOBS, WORKERS, FAILED, TAKEN_OVER = "desk:jobs", "workers", "desk:failed", "desk:taken-over"
+BEGUN, COVERED = "desk:begun", "desk:covered"  # the last run of every conversation, and the messages that have an answer
 Job = tuple[bytes, dict[bytes, bytes]]
+StillMine = Callable[[], Awaitable[bool]]
 log = logging.getLogger("nightdesk")
+
+
+def _waits_for_farah(saved: StateSnapshot) -> bool:
+    return any(task.interrupts for task in saved.tasks)
 
 
 class Worker:
@@ -58,49 +66,67 @@ class Worker:
         _, left, *_ = await self.redis.xautoclaim(JOBS, WORKERS, self.name, int(self.silent_for * 1000), "0-0", count=1)
         if left:
             await self.redis.incr(TAKEN_OVER)
+            await self._does_it_ever_end(*left[0])
             return left[0]  # type: ignore[no-any-return]
         new: Any = await self.redis.xreadgroup(WORKERS, self.name, {JOBS: ">"}, count=1, block=int(self.silent_for * 50))
         return new[0][1][0] if new else None
+
+    async def _does_it_ever_end(self, number: bytes, content: dict[bytes, bytes]) -> None:
+        """A job that fails, or whose worker dies, is taken over ten seconds later. After a minute of that a person has to know."""
+        if await self.redis.hincrby(FAILED, number.decode(), 1) >= 6:  # The same key never rings twice.
+            key = f"{content[b'conversation'].decode()}-{content[b'message'].decode()}-stuck"
+            call = {"key": key, "home": "", "why": "The desk can't answer a guest. Please look into Hostaway.", "at": ""}
+            try:
+                await self.errands.wake(call)
+            except Exception as error:
+                log.warning("Nobody could be called about conversation %s: %r", content[b"conversation"].decode(), error)
 
     async def do(self, job: Job) -> None:
         number, content = job
         try:
             async with self._alone_with(number, int(content[b"conversation"])) as still_mine:
                 await self._answer(content, still_mine)
-            await self.redis.xack(JOBS, WORKERS, number)
-            await self.redis.xdel(JOBS, number)
+            async with self.redis.pipeline(transaction=True) as together:
+                together.xack(JOBS, WORKERS, number)
+                together.xdel(JOBS, number)
+                together.hdel(FAILED, number.decode())
+                await together.execute()
         except Exception as error:
-            # The job stays on the list, and somebody tries again in ten seconds. After a minute of that a person has to know.
+            # The job stays on the list, and somebody takes it over in ten seconds.
             log.warning("Conversation %s failed: %r", content[b"conversation"].decode(), error)
-            if await self.redis.hincrby(FAILED, number.decode(), 1) == 6:
-                key = f"{content[b'conversation'].decode()}-{content[b'message'].decode()}-stuck"
-                await self.errands.wake(
-                    {"key": key, "home": "", "why": "The desk can't answer a guest. Please look into Hostaway.", "at": ""}
-                )
 
-    async def _answer(self, content: dict[bytes, bytes], still_mine: Callable[[], Awaitable[bool]]) -> None:
+    async def _answer(self, content: dict[bytes, bytes], still_mine: StillMine) -> None:
         conversation, message = int(content[b"conversation"]), int(content[b"message"])
+        run = partial(self._run, still_mine=still_mine)
+        # If a worker has died while it answered an earlier message, that comes first. Perhaps its answer covers this one, too.
+        begun = int(await self.redis.hget(BEGUN, str(conversation)) or 0)
+        if begun and begun != message:
+            await run(conversation, begun)
+        saved = await run(conversation, message)
+        if not saved.values:
+            covered = {int(number) for number in await cast(Awaitable[set[bytes]], self.redis.smembers(f"{COVERED}:{conversation}"))}
+            if message in covered:
+                return
+            await self.redis.hset(BEGUN, str(conversation), str(message))
+            saved = await run(conversation, message, {"conversation": conversation, "message": message, "covered": sorted(covered)})
+        if b"farah" in content and _waits_for_farah(saved):
+            await run(conversation, message, Command(resume=content[b"farah"].decode()))
+
+    async def _run(self, conversation: int, message: int, start: Any = None, *, still_mine: StillMine) -> StateSnapshot:
+        """Starts the run that answers this message, or goes on with it, if a worker has died in the middle of it."""
         thread: RunnableConfig = {"configurable": {"thread_id": f"{conversation}/{message}"}}
-        before = await self.graph.aget_state(thread)
-        waits_for_farah = any(task.interrupts for task in before.tasks)
-        go_on: dict[str, Any] = {"config": thread, "durability": "sync", "context": {"still_mine": still_mine}}
-        if b"farah" in content:
-            if before.next:
-                await self.graph.ainvoke(Command(resume=content[b"farah"].decode()) if waits_for_farah else None, **go_on)
-            return
-        start: Any = None
-        if not before.values:
-            since = int(await self.redis.hget(ANSWERED, str(conversation)) or 0)
-            if since >= message:
-                return  # Hostaway has told us twice, or an earlier answer has covered this message, too.
-            start = {"conversation": conversation, "message": message, "since": since}
-        elif waits_for_farah or not before.next:
-            return  # A dead worker had finished it, and just couldn't say so any more.
-        after = await self.graph.ainvoke(start, **go_on)
-        await self.redis.hset(ANSWERED, str(conversation), str(after["newest"]))
+        saved = await self.graph.aget_state(thread)
+        # Don't ask for `saved.next` here. A step that is done is missing there, even if nobody has noted yet which one comes after it.
+        if start or (saved.tasks and not _waits_for_farah(saved)):
+            await self.graph.ainvoke(start, thread, durability="sync", context={"still_mine": still_mine})
+            saved = await self.graph.aget_state(thread)
+        if covers := saved.values.get("covers"):
+            await self.redis.sadd(f"{COVERED}:{conversation}", *map(str, covers))
+            await self.redis.expire(f"{COVERED}:{conversation}", TWO_DAYS)
+        return saved
 
     @contextlib.asynccontextmanager
-    async def _alone_with(self, job: bytes, conversation: int) -> AsyncIterator[Callable[[], Awaitable[bool]]]:
+    async def _alone_with(self, job: bytes, conversation: int) -> AsyncIterator[StillMine]:
         """Only one worker at a time talks to a guest. It keeps the job and the conversation for as long as it gives signs of life."""
         lock: Lock = self.redis.lock(f"desk:talks:{conversation}", timeout=self.silent_for, sleep=0.2)
         me = asyncio.current_task()

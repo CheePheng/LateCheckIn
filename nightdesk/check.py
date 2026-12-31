@@ -91,21 +91,38 @@ def numbers(text: str) -> set[str]:
     return {number.lstrip("0") or "0" for number in re.findall(r"\d+", unicodedata.normalize("NFKC", text))}
 
 
+PAST_NOON = re.compile(r"\b(\d{1,2}|[a-z]+)(?:[:.]\d\d)?(?: o'?clock)?\s?(?:pm\b|p\.\s?m|in the (?:afternoon|evening)|at night)", re.I)
+
+
 def known(text: str) -> set[str]:
-    """Every number that somebody can take from an English text. "Four coins in December" holds a 4 and, for a Chinese guest, a 12."""
-    return numbers(text) | {AS_DIGITS[word] for word in re.findall(r"[a-z]+", text.lower()) if word in AS_DIGITS} | {"1"}
+    """Every number that somebody can take from an English text. "Four coins in December" holds a 4 and, for a Chinese guest, a 12. And
+    three in the afternoon is 15:00."""
+    past_noon = (AS_DIGITS.get(hour.lower(), hour) for hour in PAST_NOON.findall(text))
+    hours = {str(int(hour) + 12) for hour in past_noon if hour.isdigit() and int(hour) < 12}
+    return numbers(text) | {AS_DIGITS[word] for word in re.findall(r"[a-z]+", text.lower()) if word in AS_DIGITS} | {"1"} | hours
+
+
+SECRET = re.compile(r"\b[a-z]+(?:-[a-z]+)+-\d+\b|(?<!\d)\d{4,6}(?!\d)", re.I)  # Passwords and codes: seven-knots-31, 7264 and 476302.
 
 
 def problems(answer: str, plan: dict[str, Any], language: str, also_known: str, last_try: bool = False) -> list[str]:
     """What is wrong with this answer, in words that help the AI to write a better one. In the end, a square with a Korean name is better
     than an answer in English. A code with a wrong number never is."""
+    if not re.search(r"\w", answer):
+        return ["At least one line is empty. Every request needs one."]
     found = []
-    facts = " ".join(" ".join([point["asks"], *point["tell"]]) for point in plan["points"])
-    if made_up := numbers(answer) - known(facts) - known(also_known):
+    facts, asks = (
+        " ".join(part) for part in ([line for point in plan["points"] for line in point["tell"]], [p["asks"] for p in plan["points"]])
+    )
+    # Small numbers may come from the translated request: "drei Uhr" is 3. But the AI wrote that one, so it proves no code and no password.
+    made_up = numbers(answer) - known(f"{facts} {asks}") - known(also_known)
+    if made_up := made_up | {secret for secret in SECRET.findall(answer) if secret not in f"{facts} {also_known}"}:
         found.append(f"Nobody has told you these numbers, so leave them out: {', '.join(sorted(made_up))}. Never convert a time.")
     missing = [must for point in plan["points"] for must in point["must"] if not _holds(answer, must)]
     if missing and not (last_try and not numbers(" ".join(missing))):
         found.append(f"You forgot this. Copy it exactly: {', '.join(missing)}.")
+    if AT_NIGHT.search(unicodedata.normalize("NFKC", answer)):
+        found.append("12:30 is in the middle of the day, and not at night. Copy it exactly, and leave out the word for the morning.")
     if "farah" in answer.lower():
         found.append("Leave Farah out. What Farah does is added below your lines.")
     if not is_in(answer, language):
@@ -115,6 +132,9 @@ def problems(answer: str, plan: dict[str, Any], language: str, also_known: str, 
     return found
 
 
+AT_NIGHT = re.compile(
+    r"(오전|午前|上午|凌晨|早上)\s*12\D|\b12([:.]\d\d)?\s?(am\b|a\.\s?m|pagi|uhr (morgens|nachts)|de la (mañana|madrugada)|du matin)", re.I
+)
 HOURS = r"\s?(?:uhr|h\b|heures?|時|时|点|點|시|am\b|a\.\s?m|pagi|petang|malam)"
 
 

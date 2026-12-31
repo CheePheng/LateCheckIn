@@ -17,6 +17,8 @@ x-desk: &desk
     DESK_KEY: ${DESK_KEY:-only-for-tests}
     MODEL: ${MODEL:-recorded}
     MODEL_URL: ${MODEL_URL:-}
+    # With 1, a recorded answer takes as long as it once took, up to ten seconds. So there is a middle in which the plug can be pulled.
+    MODEL_PACE: ${MODEL_PACE:-0}
     # The stand-ins' certificates are signed by an authority that only this setup knows.
     SSL_CERT_FILE: /certificates/ca.crt
   volumes: ["./certificates:/certificates:ro"]
@@ -27,6 +29,7 @@ services:
     <<: *desk
     command: uvicorn nightdesk.web:app --host 0.0.0.0 --port 8000 --no-access-log
     depends_on: {redis: {condition: service_healthy}}
+    ports: ["127.0.0.1:8000:8000"]
     healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"], interval: 2s, retries: 30}
 
   worker:
@@ -84,6 +87,8 @@ services:
       HOSTAWAY_PASSWORD: standin-password
       # A minute on GitHub is expensive: the pauses before Hostaway's second, third and fourth try are shorter here.
       HOSTAWAY_PAUSES: ${HOSTAWAY_PAUSES:-5,20,60}
+      # Every tenth answer gets an error back, and every second time it has gone out all the same.
+      HOSTAWAY_SEND_FAILS_EVERY: ${HOSTAWAY_SEND_FAILS_EVERY:-10}
       FARAH_PICKS_UP_AFTER: "2"
       SSL_CERT_FILE: /certificates/ca.crt
     ports: ["127.0.0.1:8001:8000"]

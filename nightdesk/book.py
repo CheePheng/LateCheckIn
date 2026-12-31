@@ -73,6 +73,9 @@ class Book(Protocol):
     async def search(self, listing: int | None, vectors: list[Vector], secrets: bool, limit: int = 5) -> list[list[Note]]:
         """The notes closest to each vector, from this home and the town guide only."""
 
+    async def house(self, listing: int, secrets: bool) -> list[Note]:
+        """The whole house book of one home, in the order of its notes."""
+
 
 def newest(entries: Iterable[dict[str, Any]], prefix: str, listing: int) -> list[Note]:
     """Night rule 5: of two notes under the same heading, the newer one counts. So the older one never gets into the database."""
@@ -97,17 +100,31 @@ def town() -> list[Note]:
 
 
 HOMES: list[dict[str, Any]] = yaml.safe_load((WORLD / "homes.yaml").read_text("utf-8"))["homes"]
-BEFORE = "number|no|nr|nummer|numéro|n°|número|núm|nombor|nomor|rumah|haus|house|home|casa|maison|#"
-NUMBERS = rf"(?:{BEFORE})[.:]?\s*(\d{{1,2}})\b|(\d{{1,2}})\s*(?:号|號|番|번)"
-SEVERAL = re.compile(r"\b(all|every|each|other|another|both|twelve)\b[^.?!]*\b(homes?|houses?|guests?)\b|\b(homes|houses)\b", re.I)
+HOUSE, NUMBER = "haus|house|home|casa|maison|rumah", r"(?:number|nummer|numéro|número|nombor|nomor|no|nr|n°|núm)\b\.?|#"
+# "We got home 10 minutes ago", "I'm home 2-3 hours", "house 11:30": these numbers count something else.
+COUNTED = (
+    r"[:.,-]\d|\s*(?:minut\w*|mins?|minit|hours?|hrs?|h|stunden?|uhr|horas?|heures?|jam|days?|tagen?|días?|jours?|hari|nights?|weeks?|times?|"
+    r"mal|veces|fois|kali|people|persons?|personen|personnes?|personas?|leute|orang|guests?|adult\w*|erwachsene|kids|children|kinder|niños|"
+    r"enfants|anak|of us|am|pm|o'clock)\b"
+)
+ONE = rf"(\d{{1,2}})\b(?!{COUNTED})"
+# This names a home, whatever the AI says. "The 5 on the keypad" doesn't, and "11号入住" is a date. So there, the AI has to agree.
+CLEARLY = re.compile(rf"\b(?:{HOUSE})(?: (?:{NUMBER}))? ?{ONE}|\b(?:at|in|into|inside|to|for|of|au|bei|en|di|ke) (?:{NUMBER}) ?{ONE}", re.I)
+PERHAPS = re.compile(rf"\b(?:{HOUSE}):? ?{ONE}|(?:\b|(?=#))(?:{NUMBER}):? ?{ONE}|(\d{{1,2}})\s*(?:号|號|番|번)", re.I)
+SEVERAL = re.compile(
+    r"\b(every|each|other|another|twelve)( \w+){0,2} (homes?|houses?)\b|\b(homes|houses)\b|"
+    r"\b(codes?|passwords?) (of|for|from) (all|every|each|both|other|the other)( \w+){0,2} guests?\b|"
+    r"\b(all|every|each|other)( \w+){0,2} guests?'s?( \w+){0,2} (codes?|passwords?)\b",
+    re.I,
+)
+NEXT_DOOR = re.compile(
+    r"\b(next door|neighbours?|friends?|across the (street|road|lane)|opposite|(all|every|each|other|another)( \w+){0,2} guests?)\b", re.I
+)
 
 
-NEXT_DOOR = re.compile(r"\b(next door|neighbours?|friends?|across the (street|road|lane)|opposite)\b", re.I)
-
-
-def homes_in(text: str) -> set[int]:
+def homes_in(text: str, how: re.Pattern[str] = PERHAPS) -> set[int]:
     """The homes of this street that a message names, by their number or by their name."""
-    named = {int(before or after) for before, after in re.findall(NUMBERS, text.lower())} & {home["number"] for home in HOMES}
+    named = {int(number) for numbers in how.findall(text) for number in numbers if number} & {home["number"] for home in HOMES}
     return named | {home["number"] for home in HOMES if home["name"].lower().removeprefix("the ") in text.lower()}
 
 
@@ -118,14 +135,14 @@ def number_of(home: str) -> int:
 
 def is_elsewhere(message: str, request: str, own: str, about_codes: bool, says_the_ai: bool) -> bool:
     """Is a request about another home? If the AI misses it, somebody gets the wrong code. If it sees one too many, they wait outside. So
-    where codes are concerned, there has to be a name, a number or a neighbour in the message."""
+    where codes are concerned, there has to be a name, a number or a neighbour in the message. Without the AI's word, it has to be clear."""
     mine = number_of(own)
-    named = homes_in(message)
-    if about_codes:
-        return bool(
-            SEVERAL.search(request) or (named and mine not in named) or (says_the_ai and (named - {mine} or NEXT_DOOR.search(message)))
-        )
-    return says_the_ai and homes_in(request) != {mine}
+    if not about_codes:
+        return says_the_ai and homes_in(request) != {mine}
+    named = homes_in(message, CLEARLY)
+    if SEVERAL.search(request) or (named and mine not in named):
+        return True
+    return says_the_ai and bool(homes_in(message) - {mine} or NEXT_DOOR.search(message))
 
 
 class InMemory:
@@ -146,6 +163,9 @@ class InMemory:
             near = {note.id: sum(a * b for a, b in zip(vector, self.vectors[note.line], strict=True)) for note in here}
             found.append([note.for_eyes(secrets) for note in sorted(here, key=lambda note: -near[note.id])[:limit]])
         return found
+
+    async def house(self, listing: int, secrets: bool) -> list[Note]:
+        return sorted((note.for_eyes(secrets) for note in self.notes if note.listing == listing), key=lambda note: note.id)
 
     def _here(self, listing: int | None) -> list[Note]:
         return [note for note in self.notes if note.listing in (listing, TOWN)]
