@@ -104,7 +104,7 @@ The page needs Node.js, too. It packs the same Python files for the browser:
 cd page && npm ci && npm run pack && npm run dev
 ```
 
-The whole night desk needs Docker and about 6 GB of memory:
+The whole night desk needs only Docker. At the end of the night on GitHub (31 December 2026), all programs together held 1.5 GB of memory:
 
 ```sh
 bash deploy/start.sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the whole night desk on this computer. It needs Docker, about 6 GB of memory and nothing else.
+# Starts the whole night desk on this computer. It needs Docker and nothing else.
 #
 #   bash deploy/start.sh        twelve homes, and an AI that repeats what it has said before
 #   bash deploy/start.sh 120    120 copies of the street, for tests/night.py
