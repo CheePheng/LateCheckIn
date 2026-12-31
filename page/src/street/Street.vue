@@ -2,7 +2,7 @@
 import { computed } from "vue";
 
 /** Kelp Lane at night. A home's windows light up when its guest writes, and go dark again when everything is fine. */
-const props = defineProps<{ lit: number[]; chosen?: number; farahAwake?: boolean; minute: number }>();
+const props = defineProps<{ lit: number[]; chosen?: number; busy: number[]; farahAwake?: boolean; minute: number }>();
 const emit = defineEmits<{ choose: [home: number] }>();
 
 /** Where each home stands: its left edge, its width, and its name for people who can't see the picture. */
@@ -18,12 +18,12 @@ const morning = computed(() => Math.min(1, Math.max(0, (props.minute - 420) / 15
 </script>
 
 <template>
-  <svg class="street" viewBox="0 0 1440 500" role="group" aria-label="Kelp Lane at night, twelve holiday homes" :style="{ '--morning': morning }">
+  <svg class="street" viewBox="0 -62 1440 516" role="group" aria-label="Kelp Lane at night, twelve holiday homes" :style="{ '--morning': morning }">
     <g class="sky-things">
-      <circle class="moon" cx="1240" cy="84" r="30" />
-      <circle class="moon-bite" cx="1228" cy="76" r="27" />
+      <circle class="moon" cx="1246" cy="56" r="30" />
+      <circle class="moon-bite" cx="1234" cy="48" r="27" />
       <g class="stars">
-        <circle v-for="[x, y, r] in [[70, 60, 1.6], [190, 120, 1.2], [330, 46, 1.8], [470, 110, 1.2], [612, 62, 1.5], [742, 134, 1.3], [858, 40, 1.8], [1050, 48, 1.3], [1130, 130, 1.2], [1372, 150, 1.5], [540, 176, 1.1], [1010, 96, 1.1]]" :key="x" :cx="x" :cy="y" :r="r" />
+        <circle v-for="[x, y, r] in [[742, 134, 1.3], [798, -12, 1.4], [858, 40, 1.8], [936, -34, 1.2], [1050, 14, 1.3], [1130, 130, 1.2], [1372, 150, 1.5], [1034, 92, 1.1], [1340, -18, 1.6], [1172, -28, 1.3], [704, 34, 1.2], [1404, 52, 1.2]]" :key="x" :cx="x" :cy="y" :r="r" />
       </g>
     </g>
 
@@ -39,9 +39,9 @@ const morning = computed(() => Math.min(1, Math.max(0, (props.minute - 420) / 15
     </g>
 
     <rect class="quay" x="0" y="380" width="1440" height="26" />
-    <rect class="water" x="0" y="406" width="1440" height="94" />
+    <rect class="water" x="0" y="406" width="1440" height="50" />
     <g class="ripples">
-      <path d="M40 430h90M210 452h140M420 436h60M560 470h120M760 444h90M960 466h150M1180 434h70M1300 458h110M130 482h70M880 488h60" />
+      <path d="M40 430h90M210 446h140M420 436h60M560 448h120M960 442h150M1180 432h70M1300 446h110" />
     </g>
 
     <!-- 1 Heron House: two gateposts, a heron on the roof -->
@@ -126,8 +126,8 @@ const morning = computed(() => Math.min(1, Math.max(0, (props.minute - 420) / 15
     <!-- The light in the water, and a place to click for each home -->
     <g v-for="([x, width, name], index) in HOMES" :key="name">
       <path class="reflection" :class="{ on: awake(index + 1) }" :d="`M${x + width * 0.3} 414h${width * 0.4}M${x + width * 0.22} 428h${width * 0.5}M${x + width * 0.36} 442h${width * 0.3}M${x + width * 0.28} 458h${width * 0.38}`" />
-      <text class="number" :x="x + width / 2" y="398">{{ index + 1 }}</text>
-      <rect class="hit" :x="x" y="190" :width="width" height="214" tabindex="0" role="button" :aria-label="`${index + 1} Kelp Lane, ${name}`" @click="emit('choose', index + 1)" @keydown.enter="emit('choose', index + 1)" />
+      <text class="number" :x="index === 9 ? 1130 : x + width / 2" y="398">{{ index + 1 }}</text>
+      <rect v-if="busy.includes(index + 1)" class="hit" :x="x" y="190" :width="width" height="214" tabindex="0" role="button" :aria-label="`${index + 1} Kelp Lane, ${name}`" @click="emit('choose', index + 1)" @keydown.enter="emit('choose', index + 1)" @keydown.space.prevent="emit('choose', index + 1)" />
     </g>
   </svg>
 </template>
@@ -170,5 +170,10 @@ const morning = computed(() => Math.min(1, Math.max(0, (props.minute - 420) / 15
 .w4 { --wall: #7a5a52; --door: #e0c08a; } .w5 { --wall: #8a8f85; --door: #35657a; } .w6 { --wall: #5d574f; --door: #b9743f; }
 .w7 { --wall: #55707a; --door: #d0603f; } .w8 { --wall: #7b4b3f; --door: #d8c9a6; } .w9 { --wall: #6f7f6a; --door: #d9a441; }
 .w10 { --wall: #6a6f86; --door: #c4553d; } .w11 { --wall: #4c5a66; --door: #cfa75a; } .w12 { --wall: #86807a; --door: #35657a; }
+/* On a phone the whole street is as wide as a hand, so its letters have to be larger. */
+@media (max-width: 860px) {
+  .number { font-size: 32px; transform: translateY(5px); }
+  .farah text { font-size: 40px; }
+}
 @media (prefers-reduced-motion: reduce) { .window, .reflection { transition: none; } }
 </style>
